@@ -8,5 +8,6 @@ class AuthRepository(private val api: Api = Net.api) {
         call { api.login(mapOf("email" to email, "password" to pw)) }.onSuccess { Session.save(it.token, it.refresh_token) }
     suspend fun register(nama: String, email: String, pw: String) =
         call { api.register(mapOf("nama" to nama, "email" to email, "password" to pw)) }
+    suspend fun me() = call { api.me() }
 
 }
