@@ -8,4 +8,5 @@ import com.example.sleepwell.data.Trx
 
 class HistoryViewModel(private val shop: ShopRepository) : BaseViewModel() {
     var history by mutableStateOf(listOf<Trx>())
+    fun loadHistory() = exec({ shop.history() }) { history = it }
 }
