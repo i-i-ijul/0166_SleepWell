@@ -11,4 +11,5 @@ import kotlinx.coroutines.launch
 class AuthViewModel(private val repo: AuthRepository) : ViewModel() {
     var loading by mutableStateOf(false)
     var error by mutableStateOf<String?>(null)
+    var info by mutableStateOf<String?>(null)
 }
