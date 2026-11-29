@@ -21,4 +21,5 @@ class SleepViewModel(private val auth: AuthRepository, private val sleep: SleepR
             msg = "Tersimpan: +${it.points_earned} poin"; loadLogs(); refreshMe(); done()
         }
     fun deleteLog(id: Int) = exec({ sleep.delete(id) }) { msg = it.message; loadLogs(); refreshMe() }
+    fun logout() = auth.logout()
 }
