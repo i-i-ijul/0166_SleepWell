@@ -12,4 +12,7 @@ class AuthViewModel(private val repo: AuthRepository) : ViewModel() {
     var loading by mutableStateOf(false)
     var error by mutableStateOf<String?>(null)
     var info by mutableStateOf<String?>(null)
+
+    fun login(email: String, pw: String, ok: () -> Unit) = go { repo.login(email, pw).onSuccess { ok() } }
+
 }
