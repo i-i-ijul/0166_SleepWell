@@ -9,4 +9,5 @@ class SleepViewModel(private val auth: AuthRepository, private val sleep: SleepR
     var me by mutableStateOf<User?>(null)
     var logs by mutableStateOf(listOf<Log>())
     var q by mutableStateOf("")
+    var warning by mutableStateOf<Log?>(null)
 }
