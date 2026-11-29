@@ -14,5 +14,8 @@ class AuthViewModel(private val repo: AuthRepository) : ViewModel() {
     var info by mutableStateOf<String?>(null)
 
     fun login(email: String, pw: String, ok: () -> Unit) = go { repo.login(email, pw).onSuccess { ok() } }
+    fun register(nama: String, email: String, pw: String, ok: () -> Unit) = go {
+        repo.register(nama, email, pw).onSuccess { info = "Registrasi berhasil, silakan login"; ok() }
+    }
 
 }
