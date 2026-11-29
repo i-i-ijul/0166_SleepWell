@@ -20,4 +20,5 @@ class ReportViewModel(private val sleep: SleepRepository, private val files: Rep
     fun loadReport() = exec({ sleep.weeklyReport(weekStart.toString()) }) { report = it }
     fun shiftWeek(n: Long) { weekStart = weekStart.plusWeeks(n) }
     fun exportReport(r: Report) { msg = "Tersimpan ke file: ${files.save(r)}" }
+    fun readReport(): String? = files.read(weekStart.toString())
 }
