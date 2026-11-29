@@ -37,4 +37,5 @@ class ReportFileStore(private val ctx: Context) {
         })
         return file(r.start).name
     }
+    fun read(start: String): String? = file(start).takeIf { it.exists() }?.readText()
 }
