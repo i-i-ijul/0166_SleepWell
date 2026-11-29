@@ -13,5 +13,6 @@ class AuthRepository(private val api: Api = Net.api) {
 }
 
 class SleepRepository(private val api: Api = Net.api) {
+    suspend fun logs(q: String) = call { api.logs(q) }
 }
 
