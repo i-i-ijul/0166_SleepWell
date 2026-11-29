@@ -12,4 +12,6 @@ class ShopViewModel(private val auth: AuthRepository, private val shop: ShopRepo
 
     fun refreshMe() = exec({ auth.me() }) { me = it }
     fun loadProducts() = exec({ shop.products(pq) }) { products = it }
+    fun search(text: String) { pq = text; loadProducts() }
+
 }
