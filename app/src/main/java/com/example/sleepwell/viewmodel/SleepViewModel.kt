@@ -8,4 +8,5 @@ import com.example.sleepwell.data.*
 class SleepViewModel(private val auth: AuthRepository, private val sleep: SleepRepository) : BaseViewModel() {
     var me by mutableStateOf<User?>(null)
     var logs by mutableStateOf(listOf<Log>())
+    var q by mutableStateOf("")
 }
