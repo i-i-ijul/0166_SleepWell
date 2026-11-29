@@ -11,3 +11,7 @@ class AuthRepository(private val api: Api = Net.api) {
     suspend fun me() = call { api.me() }
     fun logout() = Session.save(null, null)
 }
+
+class SleepRepository(private val api: Api = Net.api) {
+}
+
