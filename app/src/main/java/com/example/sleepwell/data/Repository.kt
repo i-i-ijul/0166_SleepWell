@@ -9,5 +9,5 @@ class AuthRepository(private val api: Api = Net.api) {
     suspend fun register(nama: String, email: String, pw: String) =
         call { api.register(mapOf("nama" to nama, "email" to email, "password" to pw)) }
     suspend fun me() = call { api.me() }
-
+    fun logout() = Session.save(null, null)
 }
