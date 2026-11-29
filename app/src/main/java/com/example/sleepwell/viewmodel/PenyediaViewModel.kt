@@ -8,5 +8,8 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import com.example.sleepwell.data.*
 
 object PenyediaViewModel {
+    val Factory = viewModelFactory {
+
+    }
 }
 
