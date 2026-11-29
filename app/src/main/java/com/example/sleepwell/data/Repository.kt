@@ -28,4 +28,13 @@ class ShopRepository(private val api: Api = Net.api) {
 // File Storage: simpan & baca laporan mingguan sebagai file teks lokal (filesDir aplikasi).
 class ReportFileStore(private val ctx: Context) {
     private fun file(start: String) = File(ctx.filesDir, "laporan_$start.txt")
+
+    fun save(r: Report): String {
+        file(r.start).writeText(buildString {
+            appendLine("Laporan Tidur ${r.start} s/d ${r.end}")
+            appendLine("Rata-rata: ${r.avg_minutes / 60}j ${r.avg_minutes % 60}m | Poin: ${r.total_points} | Catatan: ${r.total_logs}")
+            r.days.forEach { appendLine("${it.sleep_date}  ${it.duration_minutes} menit  ${it.sleep_category}  +${it.points_earned}") }
+        })
+        return file(r.start).name
+    }
 }
