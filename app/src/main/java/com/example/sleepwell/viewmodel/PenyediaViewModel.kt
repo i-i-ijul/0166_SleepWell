@@ -9,7 +9,7 @@ import com.example.sleepwell.data.*
 
 object PenyediaViewModel {
     val Factory = viewModelFactory {
-
+        initializer { AuthViewModel(AuthRepository()) }
     }
 }
 
