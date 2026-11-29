@@ -10,4 +10,6 @@ class SleepViewModel(private val auth: AuthRepository, private val sleep: SleepR
     var logs by mutableStateOf(listOf<Log>())
     var q by mutableStateOf("")
     var warning by mutableStateOf<Log?>(null)
+
+    fun refreshMe() = exec({ auth.me() }) { me = it }
 }
