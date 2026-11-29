@@ -24,3 +24,8 @@ class ShopRepository(private val api: Api = Net.api) {
     suspend fun redeem(id: Int) = call { api.redeem(mapOf("id_product" to id)) }
     suspend fun history() = call { api.history() }
 }
+
+//File Storage: simpan & baca laporan mingguan sebagai file teks lokal (filesDir aplikasi).
+class ReportFileStore(private val ctx: Context) {
+
+}
