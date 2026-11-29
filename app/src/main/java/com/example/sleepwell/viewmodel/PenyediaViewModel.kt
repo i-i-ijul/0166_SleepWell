@@ -11,6 +11,7 @@ object PenyediaViewModel {
     val Factory = viewModelFactory {
         initializer { AuthViewModel(AuthRepository()) }
         initializer { SleepViewModel(AuthRepository(), SleepRepository()) }
+        initializer { ReportViewModel(SleepRepository(), ReportFileStore(aplikasi())) }
     }
 }
 
