@@ -7,4 +7,5 @@ import com.example.sleepwell.data.*
 
 class ShopViewModel(private val auth: AuthRepository, private val shop: ShopRepository) : BaseViewModel() {
     var me by mutableStateOf<User?>(null)
+    var products by mutableStateOf(listOf<Product>())
 }
