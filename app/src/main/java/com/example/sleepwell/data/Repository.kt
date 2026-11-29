@@ -15,6 +15,7 @@ class AuthRepository(private val api: Api = Net.api) {
 class SleepRepository(private val api: Api = Net.api) {
     suspend fun logs(q: String) = call { api.logs(q) }
     suspend fun save(id: Int?, req: LogReq) = call { if (id == null) api.addLog(req) else api.editLog(id, req) }
+    suspend fun delete(id: Int) = call { api.delLog(id) }
 
 }
 
