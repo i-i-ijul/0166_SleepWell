@@ -25,7 +25,7 @@ class ShopRepository(private val api: Api = Net.api) {
     suspend fun history() = call { api.history() }
 }
 
-//File Storage: simpan & baca laporan mingguan sebagai file teks lokal (filesDir aplikasi).
+// File Storage: simpan & baca laporan mingguan sebagai file teks lokal (filesDir aplikasi).
 class ReportFileStore(private val ctx: Context) {
-
+    private fun file(start: String) = File(ctx.filesDir, "laporan_$start.txt")
 }
