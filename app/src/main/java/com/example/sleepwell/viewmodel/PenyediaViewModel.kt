@@ -12,6 +12,7 @@ object PenyediaViewModel {
         initializer { AuthViewModel(AuthRepository()) }
         initializer { SleepViewModel(AuthRepository(), SleepRepository()) }
         initializer { ReportViewModel(SleepRepository(), ReportFileStore(aplikasi())) }
+        initializer { ShopViewModel(AuthRepository(), ShopRepository()) }
     }
 }
 
