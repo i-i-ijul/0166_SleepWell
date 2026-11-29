@@ -17,4 +17,5 @@ class ReportViewModel(private val sleep: SleepRepository, private val files: Rep
     var report by mutableStateOf<Report?>(null)
     var weekStart by mutableStateOf(LocalDate.now().with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY)))
 
+    fun loadReport() = exec({ sleep.weeklyReport(weekStart.toString()) }) { report = it }
 }
