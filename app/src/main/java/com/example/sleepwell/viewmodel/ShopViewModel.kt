@@ -11,4 +11,5 @@ class ShopViewModel(private val auth: AuthRepository, private val shop: ShopRepo
     var pq by mutableStateOf("")
 
     fun refreshMe() = exec({ auth.me() }) { me = it }
+    fun loadProducts() = exec({ shop.products(pq) }) { products = it }
 }
