@@ -14,4 +14,5 @@ import java.time.temporal.TemporalAdjusters
 
 @RequiresApi(Build.VERSION_CODES.O)
 class ReportViewModel(private val sleep: SleepRepository, private val files: ReportFileStore) : BaseViewModel() {
+    var report by mutableStateOf<Report?>(null)
 }
