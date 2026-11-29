@@ -9,4 +9,5 @@ import com.example.sleepwell.data.AuthRepository
 import kotlinx.coroutines.launch
 
 class AuthViewModel(private val repo: AuthRepository) : ViewModel() {
+    var loading by mutableStateOf(false)
 }
