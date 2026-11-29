@@ -20,5 +20,5 @@ class SleepRepository(private val api: Api = Net.api) {
 }
 
 class ShopRepository(private val api: Api = Net.api) {
-
+    suspend fun products(q: String) = call { api.products(q) }
 }
