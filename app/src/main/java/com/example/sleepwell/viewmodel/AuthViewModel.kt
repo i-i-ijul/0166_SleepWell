@@ -17,5 +17,8 @@ class AuthViewModel(private val repo: AuthRepository) : ViewModel() {
     fun register(nama: String, email: String, pw: String, ok: () -> Unit) = go {
         repo.register(nama, email, pw).onSuccess { info = "Registrasi berhasil, silakan login"; ok() }
     }
-
+    private fun go(f: suspend () -> Result<Any>) = viewModelScope.launch {
+        loading = true; error = null; info = null
+        f().onFailure { error = it.message }; loading = false
+    }
 }
