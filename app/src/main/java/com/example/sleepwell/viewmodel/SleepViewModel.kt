@@ -20,4 +20,5 @@ class SleepViewModel(private val auth: AuthRepository, private val sleep: SleepR
             warning = if (it.is_warning) it else null
             msg = "Tersimpan: +${it.points_earned} poin"; loadLogs(); refreshMe(); done()
         }
+    fun deleteLog(id: Int) = exec({ sleep.delete(id) }) { msg = it.message; loadLogs(); refreshMe() }
 }
