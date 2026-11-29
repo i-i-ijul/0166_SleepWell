@@ -1,0 +1,12 @@
+package com.example.sleepwell.viewmodel
+
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.example.sleepwell.data.AuthRepository
+import kotlinx.coroutines.launch
+
+class AuthViewModel(private val repo: AuthRepository) : ViewModel() {
+}
