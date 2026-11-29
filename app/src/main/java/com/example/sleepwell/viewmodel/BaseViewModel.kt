@@ -8,4 +8,5 @@ import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.launch
 
 abstract class BaseViewModel : ViewModel() {
+    var msg by mutableStateOf<String?>(null)
 }
