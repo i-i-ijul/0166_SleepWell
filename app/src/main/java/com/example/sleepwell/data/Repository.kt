@@ -22,4 +22,5 @@ class SleepRepository(private val api: Api = Net.api) {
 class ShopRepository(private val api: Api = Net.api) {
     suspend fun products(q: String) = call { api.products(q) }
     suspend fun redeem(id: Int) = call { api.redeem(mapOf("id_product" to id)) }
+    suspend fun history() = call { api.history() }
 }
