@@ -14,4 +14,10 @@ class SleepViewModel(private val auth: AuthRepository, private val sleep: SleepR
     fun refreshMe() = exec({ auth.me() }) { me = it }
     fun loadLogs() = exec({ sleep.logs(q) }) { logs = it }
     fun search(text: String) { q = text; loadLogs() }
+
+    fun saveLog(id: Int?, bed: String, wake: String, done: () -> Unit) =
+        exec({ sleep.save(id, LogReq(bed, wake)) }) {
+            warning = if (it.is_warning) it else null
+            msg = "Tersimpan: +${it.points_earned} poin"; loadLogs(); refreshMe(); done()
+        }
 }
