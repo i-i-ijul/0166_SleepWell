@@ -17,3 +17,4 @@ object PenyediaViewModel {
     }
 }
 
+fun CreationExtras.aplikasi(): Application = this[APPLICATION_KEY] as Application
