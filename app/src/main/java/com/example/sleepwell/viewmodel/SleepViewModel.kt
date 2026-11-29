@@ -13,4 +13,5 @@ class SleepViewModel(private val auth: AuthRepository, private val sleep: SleepR
 
     fun refreshMe() = exec({ auth.me() }) { me = it }
     fun loadLogs() = exec({ sleep.logs(q) }) { logs = it }
+    fun search(text: String) { q = text; loadLogs() }
 }
