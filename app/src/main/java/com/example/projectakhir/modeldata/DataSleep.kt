@@ -1,0 +1,17 @@
+
+package com.example.projectakhir.modeldata
+
+import kotlinx.serialization.Serializable
+
+@Serializable
+data class DataSleep(
+    val id_tidur: Int,
+    val id_user: Int,
+    val sleep_date: String,
+    val bedtime: String,
+    val wake_time: String,
+    val duration_minutes: Int,
+    val sleep_category: String,
+    val is_warning: Boolean,
+    val points_earned: Int
+)
