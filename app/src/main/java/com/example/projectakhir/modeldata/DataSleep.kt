@@ -36,3 +36,9 @@ data class SleepDetailResponse(
     val message: String,
     val data: DataSleep
 )
+
+
+data class UIStateSleep(
+    val detailSleep: DetailSleep = DetailSleep(),
+    val isEntryValid: Boolean = false
+)
