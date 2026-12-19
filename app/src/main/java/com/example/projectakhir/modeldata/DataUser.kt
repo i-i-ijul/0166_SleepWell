@@ -1,0 +1,12 @@
+package com.example.projectakhir.modeldata
+
+import kotlinx.serialization.Serializable
+
+@Serializable
+data class DataUser(
+    val id_user: Int,
+    val nama: String,
+    val email: String,
+    val role: String,
+    val total_poin: Int
+)
