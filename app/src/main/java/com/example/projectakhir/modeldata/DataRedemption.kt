@@ -21,4 +21,10 @@ data class UpdateRedemptionStatusRequest(
     val status: String
 )
 
+@Serializable
+data class RedemptionResponse(
+    val success: Boolean,
+    val message: String,
+    val data: List<DataRedemption>
+)
 
