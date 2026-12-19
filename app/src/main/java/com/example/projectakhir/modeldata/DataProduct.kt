@@ -22,4 +22,10 @@ data class ProductRequest(
     val stock: Int
 )
 
+@Serializable
+data class ProductResponse(
+    val success: Boolean,
+    val message: String,
+    val data: List<DataProduct>
+)
 
