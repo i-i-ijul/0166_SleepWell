@@ -15,3 +15,11 @@ data class DataSleep(
     val is_warning: Boolean,
     val points_earned: Int
 )
+
+@Serializable
+data class SleepRequest(
+    val sleep_date: String,
+    val bedtime: String,
+    val wake_time: String
+)
+
