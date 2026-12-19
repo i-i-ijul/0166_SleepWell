@@ -1,0 +1,15 @@
+
+package com.example.projectakhir.modeldata
+
+import kotlinx.serialization.Serializable
+
+@Serializable
+data class DataProduct(
+    val id_product: Int,
+    val product_name: String,
+    val description: String,
+    val category: String,
+    val points_required: Int,
+    val stock: Int
+)
+
