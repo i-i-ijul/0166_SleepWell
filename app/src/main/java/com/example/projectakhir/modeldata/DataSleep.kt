@@ -48,3 +48,9 @@ data class DetailSleep(
     val bedtime: String = "",
     val wake_time: String = ""
 )
+
+fun DetailSleep.toSleepRequest(): SleepRequest = SleepRequest(
+    sleep_date = sleep_date,
+    bedtime = bedtime,
+    wake_time = wake_time
+)
