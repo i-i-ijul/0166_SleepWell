@@ -18,3 +18,17 @@ interface RepositoriDataUser {
     ): Response<LoginResponse>
 }
 
+class JaringanRepositoriDataUser(
+    private val serviceApiUser: UserApiService
+) : RepositoriDataUser {
+
+    override suspend fun postRegister(
+        dataRegister: RegisterRequest
+    ): Response<Void> =
+        serviceApiUser.postRegister(dataRegister)
+
+    override suspend fun postLogin(
+        dataLogin: LoginRequest
+    ): Response<LoginResponse> =
+        serviceApiUser.postLogin(dataLogin)
+}
