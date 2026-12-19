@@ -10,3 +10,9 @@ data class DataRedemption(
     val status: String,
     val points_spent: Int
 )
+
+@Serializable
+data class RedemptionRequest(
+    val id_product: Int
+)
+
