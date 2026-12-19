@@ -1,0 +1,12 @@
+package com.example.projectakhir.modeldata
+
+import kotlinx.serialization.Serializable
+
+@Serializable
+data class DataRedemption(
+    val id_transaksi: Int,
+    val id_user: Int,
+    val id_product: Int,
+    val status: String,
+    val points_spent: Int
+)
