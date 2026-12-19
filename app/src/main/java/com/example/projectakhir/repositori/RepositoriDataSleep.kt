@@ -18,3 +18,22 @@ interface RepositoriDataSleep {
         id: Int
     ): Response<SleepDetailResponse>
 }
+
+
+class JaringanRepositoriDataSleep(
+    private val serviceApiSleep: SleepApiService
+) : RepositoriDataSleep {
+
+    override suspend fun getDataSleep(): Response<SleepResponse> =
+        serviceApiSleep.getSleep()
+
+    override suspend fun postDataSleep(
+        dataSleep: SleepRequest
+    ): Response<Void> =
+        serviceApiSleep.postSleep(dataSleep)
+
+    override suspend fun getSatuSleep(
+        id: Int
+    ): Response<SleepDetailResponse> =
+        serviceApiSleep.getSleepById(id)
+}
