@@ -27,3 +27,24 @@ interface RepositoriDataRedemption {
     ): Response<Void>
 }
 
+class JaringanRepositoriDataRedemption(
+    private val serviceApiRedemption: RedemptionApiService
+) : RepositoriDataRedemption {
+
+    override suspend fun postRedemption(
+        dataRedemption: RedemptionRequest
+    ): Response<Void> =
+        serviceApiRedemption.postRedemption(dataRedemption)
+
+    override suspend fun getRiwayatRedemption(): Response<RedemptionResponse> =
+        serviceApiRedemption.getRedemptionHistory()
+
+    override suspend fun getDataRedemption(): Response<RedemptionResponse> =
+        serviceApiRedemption.getRedemption()
+
+    override suspend fun editStatusRedemption(
+        id: Int,
+        dataStatus: UpdateRedemptionStatusRequest
+    ): Response<Void> =
+        serviceApiRedemption.putRedemptionStatus(id, dataStatus)
+}
