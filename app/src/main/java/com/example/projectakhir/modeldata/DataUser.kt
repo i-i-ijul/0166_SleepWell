@@ -31,3 +31,8 @@ data class RegisterRequest(
     val password: String
 )
 
+@Serializable
+data class RegisterResponse(
+    val message: String,
+    val data: DataUser
+)
