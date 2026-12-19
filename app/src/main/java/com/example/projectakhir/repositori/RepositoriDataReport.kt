@@ -12,3 +12,13 @@ interface RepositoriDataReport {
     ): Response<ReportResponse>
 }
 
+class JaringanRepositoriDataReport(
+    private val serviceApiReport: ReportApiService
+) : RepositoriDataReport {
+
+    override suspend fun getWeeklyReport(
+        startDate: String,
+        endDate: String
+    ): Response<ReportResponse> =
+        serviceApiReport.getWeeklyReport(startDate, endDate)
+}
