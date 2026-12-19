@@ -29,3 +29,9 @@ data class ProductResponse(
     val data: List<DataProduct>
 )
 
+@Serializable
+data class ProductDetailResponse(
+    val success: Boolean,
+    val message: String,
+    val data: DataProduct
+)
