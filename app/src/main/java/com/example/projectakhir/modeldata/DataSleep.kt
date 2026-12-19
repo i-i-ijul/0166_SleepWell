@@ -23,3 +23,9 @@ data class SleepRequest(
     val wake_time: String
 )
 
+@Serializable
+data class SleepResponse(
+    val success: Boolean,
+    val message: String,
+    val data: List<DataSleep>
+)
