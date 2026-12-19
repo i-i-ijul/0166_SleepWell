@@ -28,3 +28,32 @@ interface RepositoriDataProduct {
         id: Int
     ): Response<Void>
 }
+
+class JaringanRepositoriDataProduct(
+    private val serviceApiProduct: ProductApiService
+) : RepositoriDataProduct {
+
+    override suspend fun getDataProduct(): Response<ProductResponse> =
+        serviceApiProduct.getProduct()
+
+    override suspend fun postDataProduct(
+        dataProduct: ProductRequest
+    ): Response<Void> =
+        serviceApiProduct.postProduct(dataProduct)
+
+    override suspend fun getSatuProduct(
+        id: Int
+    ): Response<ProductDetailResponse> =
+        serviceApiProduct.getProductById(id)
+
+    override suspend fun editSatuProduct(
+        id: Int,
+        dataProduct: ProductRequest
+    ): Response<Void> =
+        serviceApiProduct.putProduct(id, dataProduct)
+
+    override suspend fun hapusSatuProduct(
+        id: Int
+    ): Response<Void> =
+        serviceApiProduct.deleteProduct(id)
+}
