@@ -28,3 +28,9 @@ data class DataReport(
     val sleep_logs: List<DataSleep>
 )
 
+@Serializable
+data class ReportResponse(
+    val success: Boolean,
+    val message: String,
+    val data: DataReport
+)
