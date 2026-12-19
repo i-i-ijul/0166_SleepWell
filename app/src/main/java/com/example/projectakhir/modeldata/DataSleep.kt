@@ -29,3 +29,10 @@ data class SleepResponse(
     val message: String,
     val data: List<DataSleep>
 )
+
+@Serializable
+data class SleepDetailResponse(
+    val success: Boolean,
+    val message: String,
+    val data: DataSleep
+)
