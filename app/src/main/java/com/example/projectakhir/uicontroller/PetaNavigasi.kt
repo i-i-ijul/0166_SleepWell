@@ -34,3 +34,10 @@ fun SleepWellApp(
         modifier = modifier
     )
 }
+
+@RequiresApi(Build.VERSION_CODES.O)
+@Composable
+fun HostNavigasi(
+    navController: NavHostController,
+    modifier: Modifier = Modifier
+)
