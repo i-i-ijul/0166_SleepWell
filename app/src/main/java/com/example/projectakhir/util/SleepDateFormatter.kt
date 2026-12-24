@@ -43,4 +43,13 @@ object SleepDateFormatter {
     fun formatDateString(date: String): String {
         return formatDate(LocalDate.parse(date))
     }
+
+    @RequiresApi(Build.VERSION_CODES.O)
+    fun formatUtcTimeToLocal(utcDateTime: String): String {
+        val localDateTime = Instant.parse(utcDateTime)
+            .atZone(ZoneId.systemDefault())
+            .toLocalDateTime()
+
+        return formatTime(localDateTime)
+    }
 }
