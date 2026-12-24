@@ -142,5 +142,10 @@ fun HostNavigasi(
                 }
             )
         }
+        // REPORT
+        composable(DestinasiReport.route) {
+            HalamanLaporan()
+        }
+
     }
 }
