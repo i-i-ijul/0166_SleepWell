@@ -165,6 +165,11 @@ fun HostNavigasi(
                 navController = navController
             )
         }
-
+        // RIWAYAT PENUKARAN
+        composable(DestinasiRiwayat.route) {
+            HalamanRiwayat(
+                navController = navController
+            )
+        }
     }
 }
