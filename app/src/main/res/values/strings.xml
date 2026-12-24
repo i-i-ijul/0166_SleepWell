@@ -87,4 +87,32 @@
     <string name="product_catalog_description">Lihat produk dan tukarkan poinmu.</string>
     <string name="weekly_report_description">Lihat ringkasan tidur mingguanmu.</string>
     <string name="open_menu">Buka</string>
+
+    <!-- ============================= -->
+    <!-- SLEEP TRACKING -->
+    <!-- ============================= -->
+    <string name="sleep_date">Tanggal Tidur</string>
+    <string name="bedtime">Waktu Mulai Tidur</string>
+    <string name="wake_time">Waktu Bangun</string>
+    <string name="input_sleep_date">Pilih tanggal tidur</string>
+    <string name="input_bedtime">Pilih waktu tidur</string>
+    <string name="input_wake_time">Pilih waktu bangun</string>
+    <string name="duration">Durasi Tidur</string>
+    <string name="duration_minutes">Durasi (menit)</string>
+    <string name="duration_hours">Durasi (jam)</string>
+    <string name="sleep_category">Kategori Tidur</string>
+    <string name="sleep_warning">Peringatan Tidur</string>
+    <string name="points_earned">Poin Diperoleh</string>
+    <string name="record_sleep">Catat Tidur</string>
+    <string name="sleep_detail">Detail Catatan Tidur</string>
+    <string name="sleep_success">Catatan tidur berhasil disimpan.</string>
+    <string name="sleep_failed">Gagal menyimpan catatan tidur.</string>
+    <string name="category_less">Kurang</string>
+    <string name="category_ideal">Ideal</string>
+    <string name="category_excess">Berlebih</string>
+    <string name="warning_sleep_less">Durasi tidur kamu masih kurang.</string>
+    <string name="warning_sleep_excess">Durasi tidur kamu melebihi waktu yang disarankan.</string>
+    <string name="no_sleep_history">Belum ada riwayat tidur.</string>
+    <string name="sleep_detail_failed">Gagal memuat detail catatan tidur.</string>
+    <string name="retry">Coba Lagi</string>
 </resources>
