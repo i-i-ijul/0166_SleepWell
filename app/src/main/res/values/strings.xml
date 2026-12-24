@@ -159,4 +159,28 @@
     <string name="status_completed">Selesai</string>
     <string name="status_cancelled">Dibatalkan</string>
     <string name="no_redemption_history">Belum ada riwayat penukaran.</string>
+
+    <!-- ============================= -->
+    <!-- WEEKLY REPORT -->
+    <!-- ============================= -->
+    <string name="report_title">Laporan Tidur Mingguan</string>
+    <string name="start_date">Tanggal Mulai</string>
+    <string name="end_date">Tanggal Selesai</string>
+    <string name="total_records">Total Catatan</string>
+    <string name="total_duration">Total Durasi Tidur</string>
+    <string name="average_duration">Rata-rata Durasi Tidur</string>
+    <string name="total_weekly_points">Total Poin Mingguan</string>
+    <string name="category_summary">Ringkasan Kategori</string>
+    <string name="report_empty">Belum ada data laporan.</string>
+    <string name="report_description">Pilih rentang tanggal untuk melihat ringkasan aktivitas tidur kamu.</string>
+    <string name="select_start_date">Pilih tanggal awal</string>
+    <string name="select_end_date">Pilih tanggal akhir</string>
+    <string name="show_report">Tampilkan Laporan</string>
+    <string name="report_summary">Ringkasan Laporan</string>
+    <string name="total_sleep_records">Total Catatan Tidur</string>
+    <string name="total_sleep_duration">Total Durasi Tidur</string>
+    <string name="average_sleep_duration">Rata-rata Durasi Tidur</string>
+    <string name="sleep_category_summary">Ringkasan Kategori Tidur</string>
+    <string name="no_sleep_records">Belum ada catatan tidur pada periode ini.</string>
+    <string name="save_report_pdf">Simpan Laporan PDF</string>
 </resources>
