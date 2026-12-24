@@ -200,4 +200,13 @@
     <string name="error_invalid_points">Jumlah poin tidak valid.</string>
     <string name="error_invalid_stock">Jumlah stok tidak valid.</string>
     <string name="error_stok_invalid">Stok produk tidak valid.</string>
+
+    <!-- ============================= -->
+    <!-- NETWORK / API -->
+    <!-- ============================= -->
+    <string name="error_network">Tidak dapat terhubung ke server.</string>
+    <string name="error_server">Terjadi kesalahan pada server.</string>
+    <string name="error_unauthorized">Sesi berakhir. Silakan login kembali.</string>
+    <string name="error_load_data">Gagal memuat data.</string>
+    <string name="error_save_data">Gagal menyimpan data.</string>
 </resources>
