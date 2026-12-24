@@ -146,6 +146,19 @@ fun HostNavigasi(
         composable(DestinasiReport.route) {
             HalamanLaporan()
         }
+        // DETAIL PRODUK
+        composable(
+            route = DestinasiDetailProduk.routeWithArgs,
+            arguments = listOf(
+                navArgument(DestinasiDetailProduk.itemIdArg) {
+                    type = NavType.IntType
+                }
+            )
+        ) {
+            HalamanDetailProduk(
+                navController = navController
+            )
+        }
 
     }
 }
