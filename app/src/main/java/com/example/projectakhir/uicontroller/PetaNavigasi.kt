@@ -171,5 +171,11 @@ fun HostNavigasi(
                 navController = navController
             )
         }
+        // HOME ADMIN
+        composable(DestinasiHomeAdmin.route) {
+            HalamanAdmin(
+                navController = navController
+            )
+        }
     }
 }
