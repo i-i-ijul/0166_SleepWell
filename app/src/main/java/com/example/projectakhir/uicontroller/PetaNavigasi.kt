@@ -1,2 +1,33 @@
+
 package com.example.projectakhir.uicontroller
 
+import android.os.Build
+import androidx.annotation.RequiresApi
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Modifier
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavHostController
+import androidx.navigation.NavType
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
+import com.example.projectakhir.uicontroller.route.*
+import com.example.projectakhir.uicontroller.view.*
+import com.example.projectakhir.view.HalamanLaporan
+import com.example.projectakhir.view.HalamanRiwayat
+import com.example.projectakhir.viewmodel.LoginViewModel
+import com.example.projectakhir.viewmodel.RegisterViewModel
+import com.example.projectakhir.viewmodel.PenyediaViewModel
+
+@RequiresApi(Build.VERSION_CODES.O)
+@Composable
+fun SleepWellApp(
+    navController: NavHostController = rememberNavController(),
+    modifier: Modifier = Modifier
+) {
+    )
+}
