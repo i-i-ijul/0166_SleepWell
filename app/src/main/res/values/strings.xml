@@ -1,11 +1,23 @@
 <resources>
-    <string name="app_name">Project Akhir</string>
-    <string name="laki">Laki-laki</string>
-    <string name="wanita">Perempuan</string>
-    <string name="submit">Submit</string>
-    <string name="back">Back</string>
-    <string name="nama">Nama Lengkap</string>
-    <string name="alamat">Alamat</string>
-    <string name="gender">Jenis Kelamin</string>
-    <string name="detail">Data Siswa</string>
-</resources>
+
+    <!-- ============================= -->
+    <!-- APPLICATION -->
+    <!-- ============================= -->
+    <string name="app_name">SleepWell</string>
+
+    <!-- ============================= -->
+    <!-- NAVIGATION / PAGE TITLES -->
+    <!-- ============================= -->
+    <string name="login">Login</string>
+    <string name="register">Register</string>
+    <string name="home_user">Beranda</string>
+    <string name="home_admin">Dashboard Admin</string>
+    <string name="entry_sleep">Catat Tidur</string>
+    <string name="entry_sleep_description">Masukkan tanggal tidur, waktu mulai tidur, dan waktu bangun kamu.</string>
+    <string name="detail_sleep">Detail Tidur</string>
+    <string name="riwayat">Riwayat Penukaran</string>
+    <string name="reward">Katalog Produk</string>
+    <string name="detail_produk">Detail Produk</string>
+    <string name="form_produk">Form Produk</string>
+    <string name="laporan">Laporan Mingguan</string>
+    <string name="admin_transaksi">Transaksi Penukaran</string>
