@@ -183,5 +183,11 @@ fun HostNavigasi(
                 navController = navController
             )
         }
+        // FORM PRODUK
+        composable(DestinasiFormProduk.route) {
+            HalamanFormProduk(
+                navController = navController
+            )
+        }
     }
 }
