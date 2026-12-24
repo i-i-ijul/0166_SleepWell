@@ -84,8 +84,24 @@ fun HostNavigasi(
                 }
             )
         }
+        // REGISTER
+        composable(DestinasiRegister.route) {
+            val registerViewModel: RegisterViewModel =
+                viewModel(factory = PenyediaViewModel.Factory)
+            val registerUiState by registerViewModel.uiState.collectAsState()
+            LaunchedEffect(registerUiState.isRegisterSuccess) {
+                if (registerUiState.isRegisterSuccess) {
 
-        }
+                    navController.navigate(DestinasiLogin.route) {
+                        popUpTo(DestinasiRegister.route) {
+                            inclusive = true
+                        }
+                        launchSingleTop = true
+                    }
+
+                    registerViewModel.resetRegisterState()
+                }
+            }
 
         }
     }
