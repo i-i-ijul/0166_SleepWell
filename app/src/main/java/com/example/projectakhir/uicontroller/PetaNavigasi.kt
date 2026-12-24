@@ -45,4 +45,36 @@ fun HostNavigasi(
         navController = navController,
         startDestination = DestinasiLogin.route,
         modifier = modifier
-    )
+    ) {
+        // LOGIN
+        composable(DestinasiLogin.route) {
+            val loginViewModel: LoginViewModel =
+                viewModel(factory = PenyediaViewModel.Factory)
+            val loginUiState by loginViewModel.uiState.collectAsState()
+            LaunchedEffect(
+                loginUiState.isLoginSuccess,
+                loginUiState.role
+            ) {
+                if (loginUiState.isLoginSuccess) {
+
+                    val destination = when (loginUiState.role?.lowercase()) {
+                        "user" -> DestinasiHomeUser.route
+                        "admin" -> DestinasiHomeAdmin.route
+                        else -> null
+                    }
+
+                    if (destination != null) {
+                        navController.navigate(destination) {
+                            popUpTo(DestinasiLogin.route) {
+                                inclusive = true
+                            }
+                            launchSingleTop = true
+                        }
+
+                        loginViewModel.resetLoginState()
+                    }
+                }
+            }
+
+    }
+}
