@@ -70,5 +70,21 @@
     <string name="login_failed">Login gagal. Periksa email dan password.</string>
     <string name="register_failed">Registrasi gagal.</string>
 
-
+    <!-- ============================= -->
+    <!-- USER DASHBOARD -->
+    <!-- ============================= -->
+    <string name="total_points">Total Poin</string>
+    <string name="sleep_summary">Ringkasan Tidur</string>
+    <string name="today_sleep">Tidur Hari Ini</string>
+    <string name="weekly_report">Laporan Mingguan</string>
+    <string name="sleep_history">Riwayat Tidur</string>
+    <string name="product_catalog">Katalog Produk</string>
+    <string name="hello_user">Halo, %1$s!</string>
+    <string name="points_label">Poin</string>
+    <string name="latest_sleep">Catatan Tidur Terakhir</string>
+    <string name="sleep_category_label">Kategori: %1$s</string>
+    <string name="main_menu">Menu Utama</string>
+    <string name="product_catalog_description">Lihat produk dan tukarkan poinmu.</string>
+    <string name="weekly_report_description">Lihat ringkasan tidur mingguanmu.</string>
+    <string name="open_menu">Buka</string>
 </resources>
