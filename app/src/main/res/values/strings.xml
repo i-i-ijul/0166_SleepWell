@@ -115,4 +115,28 @@
     <string name="no_sleep_history">Belum ada riwayat tidur.</string>
     <string name="sleep_detail_failed">Gagal memuat detail catatan tidur.</string>
     <string name="retry">Coba Lagi</string>
+
+    <!-- ============================= -->
+    <!-- PRODUCT CATALOG -->
+    <!-- ============================= -->
+    <string name="product_name">Nama Produk</string>
+    <string name="product_description">Deskripsi Produk</string>
+    <string name="product_price_points">Poin Produk</string>
+    <string name="product_stock">Stok Produk</string>
+    <string name="product_available">Stok Tersedia</string>
+    <string name="product_unavailable">Stok Habis</string>
+    <string name="input_product_name">Masukkan nama produk</string>
+    <string name="input_product_description">Masukkan deskripsi produk</string>
+    <string name="input_product_points">Masukkan jumlah poin</string>
+    <string name="input_product_stock">Masukkan jumlah stok</string>
+    <string name="add_product">Tambah Produk</string>
+    <string name="edit_product">Ubah Produk</string>
+    <string name="delete_product">Hapus Produk</string>
+    <string name="product_detail">Detail Produk</string>
+    <string name="product_search">Cari produk</string>
+    <string name="product_success">Produk berhasil disimpan.</string>
+    <string name="product_failed">Gagal menyimpan produk.</string>
+    <string name="product_delete_success">Produk berhasil dihapus.</string>
+    <string name="product_delete_confirmation">Apakah kamu yakin ingin menghapus produk ini?</string>
+    <string name="product_category">Kategori</string>
 </resources>
