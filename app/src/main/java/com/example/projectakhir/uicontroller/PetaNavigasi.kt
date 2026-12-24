@@ -189,5 +189,18 @@ fun HostNavigasi(
                 navController = navController
             )
         }
+        // FORM PRODUK DENGAN ID
+        composable(
+            route = DestinasiFormProduk.routeWithArgs,
+            arguments = listOf(
+                navArgument(DestinasiFormProduk.itemIdArg) {
+                    type = NavType.IntType
+                }
+            )
+        ) {
+            HalamanFormProduk(
+                navController = navController
+            )
+        }
     }
 }
