@@ -139,4 +139,24 @@
     <string name="product_delete_success">Produk berhasil dihapus.</string>
     <string name="product_delete_confirmation">Apakah kamu yakin ingin menghapus produk ini?</string>
     <string name="product_category">Kategori</string>
+
+    <!-- ============================= -->
+    <!-- REDEMPTION / TRANSACTION -->
+    <!-- ============================= -->
+    <string name="redeem">Tukar Poin</string>
+    <string name="redeem_confirmation">Apakah kamu yakin ingin menukar produk ini?</string>
+    <string name="redeem_success">Penukaran berhasil.</string>
+    <string name="redeem_failed">Penukaran gagal.</string>
+    <string name="insufficient_points">Poin kamu tidak mencukupi.</string>
+    <string name="insufficient_stock">Stok produk tidak mencukupi.</string>
+    <string name="redemption_history">Riwayat Penukaran</string>
+    <string name="redemption_status">Status Penukaran</string>
+    <string name="transaction_list">Daftar Transaksi</string>
+    <string name="update_status">Perbarui Status</string>
+    <string name="status_pending">Menunggu</string>
+    <string name="status_approved">Disetujui</string>
+    <string name="status_rejected">Ditolak</string>
+    <string name="status_completed">Selesai</string>
+    <string name="status_cancelled">Dibatalkan</string>
+    <string name="no_redemption_history">Belum ada riwayat penukaran.</string>
 </resources>
