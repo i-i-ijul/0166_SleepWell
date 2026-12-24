@@ -102,6 +102,19 @@ fun HostNavigasi(
                     registerViewModel.resetRegisterState()
                 }
             }
+            HalamanRegister(
+                onRegister = { nama, email, password ->
+                    registerViewModel.register(
+                        username = nama,
+                        email = email,
+                        password = password
+                    )
+                },
+                onLoginClick = {
+                    navController.popBackStack()
+                }
+            )
+        }
 
         }
     }
