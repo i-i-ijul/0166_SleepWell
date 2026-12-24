@@ -121,7 +121,12 @@ fun HostNavigasi(
                 navController = navController
             )
         }
-
+        // ENTRY SLEEP
+        composable(DestinasiEntrySleep.route) {
+            HalamanEntrySleep(
+                navController = navController
+            )
         }
+
     }
 }
