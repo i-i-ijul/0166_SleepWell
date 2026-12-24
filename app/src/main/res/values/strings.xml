@@ -183,4 +183,21 @@
     <string name="sleep_category_summary">Ringkasan Kategori Tidur</string>
     <string name="no_sleep_records">Belum ada catatan tidur pada periode ini.</string>
     <string name="save_report_pdf">Simpan Laporan PDF</string>
+
+
+    <!-- ============================= -->
+    <!-- VALIDATION -->
+    <!-- ============================= -->
+    <string name="error_empty_name">Nama tidak boleh kosong.</string>
+    <string name="error_empty_email">Email tidak boleh kosong.</string>
+    <string name="error_invalid_email">Format email tidak valid.</string>
+    <string name="error_empty_password">Password tidak boleh kosong.</string>
+    <string name="error_password_mismatch">Konfirmasi password tidak sesuai.</string>
+    <string name="error_empty_field">Field tidak boleh kosong.</string>
+    <string name="error_invalid_date">Tanggal tidak valid.</string>
+    <string name="error_invalid_time">Waktu tidak valid.</string>
+    <string name="error_invalid_duration">Durasi tidur tidak valid.</string>
+    <string name="error_invalid_points">Jumlah poin tidak valid.</string>
+    <string name="error_invalid_stock">Jumlah stok tidak valid.</string>
+    <string name="error_stok_invalid">Stok produk tidak valid.</string>
 </resources>
