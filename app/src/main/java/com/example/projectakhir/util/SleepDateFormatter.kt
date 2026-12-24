@@ -34,4 +34,9 @@ object SleepDateFormatter {
     fun formatDateTime(dateTime: LocalDateTime): String {
         return dateTime.format(dateTimeFormatter)
     }
+
+    @RequiresApi(Build.VERSION_CODES.O)
+    fun formatTime(dateTime: LocalDateTime): String {
+        return dateTime.format(timeFormatter)
+    }
 }
