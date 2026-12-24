@@ -115,6 +115,12 @@ fun HostNavigasi(
                 }
             )
         }
+        // HOME USER
+        composable(DestinasiHomeUser.route) {
+            HalamanHome(
+                navController = navController
+            )
+        }
 
         }
     }
