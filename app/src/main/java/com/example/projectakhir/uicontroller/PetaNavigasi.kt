@@ -75,6 +75,18 @@ fun HostNavigasi(
                     }
                 }
             }
+            HalamanLogin(
+                onLogin = { email, password ->
+                    loginViewModel.login(email, password)
+                },
+                onRegisterClick = {
+                    navController.navigate(DestinasiRegister.route)
+                }
+            )
+        }
 
+        }
+
+        }
     }
 }
