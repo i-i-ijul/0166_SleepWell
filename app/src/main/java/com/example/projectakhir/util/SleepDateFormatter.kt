@@ -17,4 +17,8 @@ object SleepDateFormatter {
     private val dateFormatter = DateTimeFormatter
         .ofPattern("dd MMMM yyyy", localeIndonesia)
 
+    @RequiresApi(Build.VERSION_CODES.O)
+    private val dateTimeFormatter = DateTimeFormatter
+        .ofPattern("dd MMMM yyyy, HH:mm", localeIndonesia)
+
 }
