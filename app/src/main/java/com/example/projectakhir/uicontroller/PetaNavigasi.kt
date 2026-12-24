@@ -177,5 +177,11 @@ fun HostNavigasi(
                 navController = navController
             )
         }
+        // ADMIN TRANSAKSI
+        composable(DestinasiAdminTransaksi.route) {
+            HalamanAdminTransaksi(
+                navController = navController
+            )
+        }
     }
 }
