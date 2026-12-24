@@ -25,4 +25,8 @@ object SleepDateFormatter {
     private val timeFormatter = DateTimeFormatter
         .ofPattern("HH:mm", localeIndonesia)
 
+    @RequiresApi(Build.VERSION_CODES.O)
+    fun formatDate(date: LocalDate): String {
+        return date.format(dateFormatter)
+    }
 }
