@@ -13,4 +13,8 @@ object SleepDateFormatter {
 
     private val localeIndonesia = Locale("id", "ID")
 
+    @RequiresApi(Build.VERSION_CODES.O)
+    private val dateFormatter = DateTimeFormatter
+        .ofPattern("dd MMMM yyyy", localeIndonesia)
+
 }
