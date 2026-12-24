@@ -21,3 +21,30 @@
     <string name="form_produk">Form Produk</string>
     <string name="laporan">Laporan Mingguan</string>
     <string name="admin_transaksi">Transaksi Penukaran</string>
+
+    <!-- ============================= -->
+    <!-- GENERAL -->
+    <!-- ============================= -->
+    <string name="app_title">SleepWell</string>
+    <string name="welcome">Selamat Datang</string>
+    <string name="hello">Halo!</string>
+    <string name="save">Simpan</string>
+    <string name="cancel">Batal</string>
+    <string name="back">Kembali</string>
+    <string name="next">Selanjutnya</string>
+    <string name="submit">Kirim</string>
+    <string name="edit">Ubah</string>
+    <string name="delete">Hapus</string>
+    <string name="search">Cari</string>
+    <string name="refresh">Muat Ulang</string>
+    <string name="logout">Logout</string>
+    <string name="yes">Ya</string>
+    <string name="no">Tidak</string>
+    <string name="confirm">Konfirmasi</string>
+    <string name="loading">Memuat data...</string>
+    <string name="empty_data">Belum ada data</string>
+    <string name="error_general">Terjadi kesalahan. Silakan coba lagi.</string>
+    <string name="success_general">Berhasil!</string>
+
+
+</resources>
