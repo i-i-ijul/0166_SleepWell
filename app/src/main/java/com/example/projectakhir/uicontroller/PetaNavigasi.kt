@@ -127,6 +127,20 @@ fun HostNavigasi(
                 navController = navController
             )
         }
-
+        // DETAIL SLEEP
+        composable(
+            route = DestinasiDetailSleep.routeWithArgs,
+            arguments = listOf(
+                navArgument(DestinasiDetailSleep.itemIdArg) {
+                    type = NavType.IntType
+                }
+            )
+        ) {
+            HalamanDetailSleep(
+                navigateBack = {
+                    navController.popBackStack()
+                }
+            )
+        }
     }
 }
