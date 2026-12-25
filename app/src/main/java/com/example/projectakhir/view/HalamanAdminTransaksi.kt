@@ -210,3 +210,84 @@ fun HalamanAdminTransaksi(
         }
     }
 }
+
+@Composable
+private fun KartuTransaksiAdmin(
+    transaksi: DataRedemption,
+    isUpdating: Boolean,
+    onSelesaikan: () -> Unit
+) {
+    val statusSelesai = transaksi.status.equals(
+        "Selesai",
+        ignoreCase = true
+    )
+
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        elevation = CardDefaults.cardElevation(
+            defaultElevation = 3.dp
+        )
+    ) {
+        Column(
+            modifier = Modifier.padding(16.dp)
+        ) {
+
+            Text(
+                text = "Transaksi #${transaksi.id_transaksi}",
+                style = MaterialTheme.typography.titleMedium
+            )
+
+            Spacer(modifier = Modifier.height(12.dp))
+
+            Text("ID Pengguna: ${transaksi.id_user}")
+
+            Text("ID Produk: ${transaksi.id_product}")
+
+            Text("Poin Digunakan: ${transaksi.points_spent}")
+
+            Spacer(modifier = Modifier.height(12.dp))
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column {
+                    Text(
+                        text = "Status",
+                        style = MaterialTheme.typography.labelMedium
+                    )
+
+                    Text(
+                        text = if (statusSelesai) {
+                            stringResource(R.string.status_completed)
+                        } else {
+                            transaksi.status
+                        },
+                        color = if (statusSelesai) {
+                            MaterialTheme.colorScheme.primary
+                        } else {
+                            MaterialTheme.colorScheme.error
+                        },
+                        style = MaterialTheme.typography.bodyLarge
+                    )
+                }
+
+                if (!statusSelesai) {
+                    Button(
+                        onClick = onSelesaikan,
+                        enabled = !isUpdating
+                    ) {
+                        if (isUpdating) {
+                            CircularProgressIndicator()
+                        } else {
+                            Text(
+                                stringResource(R.string.update_status)
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
