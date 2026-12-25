@@ -132,4 +132,208 @@ fun HalamanEntrySleep(
                 text = stringResource(R.string.entry_sleep_description),
                 style = MaterialTheme.typography.bodyMedium
             )
+
+            // Tanggal tidur
+            Box(
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                OutlinedTextField(
+                    value = detailSleep.sleep_date,
+                    onValueChange = {},
+                    readOnly = true,
+                    label = {
+                        Text(stringResource(R.string.sleep_date))
+                    },
+                    placeholder = {
+                        Text(stringResource(R.string.input_sleep_date))
+                    },
+                    modifier = Modifier.fillMaxWidth()
+                )
+
+                Box(
+                    modifier = Modifier
+                        .matchParentSize()
+                        .clickable {
+                            tampilDatePicker = true
+                        }
+                )
+            }
+
+            // Waktu mulai tidur
+            Box(
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                OutlinedTextField(
+                    value = detailSleep.bedtime,
+                    onValueChange = {},
+                    readOnly = true,
+                    label = {
+                        Text(stringResource(R.string.bedtime))
+                    },
+                    placeholder = {
+                        Text(stringResource(R.string.input_bedtime))
+                    },
+                    modifier = Modifier.fillMaxWidth()
+                )
+
+                Box(
+                    modifier = Modifier
+                        .matchParentSize()
+                        .clickable {
+                            tampilBedtimePicker = true
+                        }
+                )
+            }
+
+            // Waktu bangun
+            Box(
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                OutlinedTextField(
+                    value = detailSleep.wake_time,
+                    onValueChange = {},
+                    readOnly = true,
+                    label = {
+                        Text(stringResource(R.string.wake_time))
+                    },
+                    placeholder = {
+                        Text(stringResource(R.string.input_wake_time))
+                    },
+                    modifier = Modifier.fillMaxWidth()
+                )
+
+                Box(
+                    modifier = Modifier
+                        .matchParentSize()
+                        .clickable {
+                            tampilWakeTimePicker = true
+                        }
+                )
+            }
+
+            if (viewModel.errorMessage != null) {
+                Text(
+                    text = viewModel.errorMessage.orEmpty(),
+                    color = MaterialTheme.colorScheme.error,
+                    style = MaterialTheme.typography.bodyMedium
+                )
+            }
+
+            Spacer(modifier = Modifier.height(8.dp))
+
+            Button(
+                onClick = {
+                    scope.launch {
+                        val berhasil = viewModel.addSleep()
+
+                        if (berhasil) {
+                            navController.popBackStack()
+                        }
+                    }
+                },
+                enabled = uiState.isEntryValid && !viewModel.isSaving,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text(
+                    text = if (viewModel.isSaving) {
+                        stringResource(R.string.loading)
+                    } else {
+                        stringResource(R.string.save)
+                    }
+                )
+            }
+        }
+    }
+
+    // Date Picker
+    if (tampilDatePicker) {
+        DatePickerDialog(
+            onDismissRequest = {
+                tampilDatePicker = false
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        datePickerState.selectedDateMillis?.let { millis ->
+                            val formatter = SimpleDateFormat(
+                                "yyyy-MM-dd",
+                                Locale.US
+                            ).apply {
+                                timeZone = TimeZone.getTimeZone("UTC")
+                            }
+
+                            val tanggal = formatter.format(Date(millis))
+
+                            viewModel.updateUiState(
+                                detailSleep.copy(sleep_date = tanggal)
+                            )
+                        }
+
+                        tampilDatePicker = false
+                    },
+                    enabled = datePickerState.selectedDateMillis != null
+                ) {
+                    Text(stringResource(R.string.confirm))
+                }
+            },
+            dismissButton = {
+                TextButton(
+                    onClick = {
+                        tampilDatePicker = false
+                    }
+                ) {
+                    Text(stringResource(R.string.cancel))
+                }
+            }
+        ) {
+            DatePicker(
+                state = datePickerState,
+                showModeToggle = false
+            )
+        }
+    }
+
+    // Bedtime Picker
+    if (tampilBedtimePicker) {
+        AlertDialog(
+            onDismissRequest = {
+                tampilBedtimePicker = false
+            },
+            title = {
+                Text(stringResource(R.string.input_bedtime))
+            },
+            text = {
+                TimePicker(state = bedtimePickerState)
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        val waktu = String.format(
+                            Locale.getDefault(),
+                            "%02d:%02d",
+                            bedtimePickerState.hour,
+                            bedtimePickerState.minute
+                        )
+
+                        viewModel.updateUiState(
+                            detailSleep.copy(bedtime = waktu)
+                        )
+
+                        tampilBedtimePicker = false
+                    }
+                ) {
+                    Text(stringResource(R.string.confirm))
+                }
+            },
+            dismissButton = {
+                TextButton(
+                    onClick = {
+                        tampilBedtimePicker = false
+                    }
+                ) {
+                    Text(stringResource(R.string.cancel))
+                }
+            }
+        )
+    }
 }
