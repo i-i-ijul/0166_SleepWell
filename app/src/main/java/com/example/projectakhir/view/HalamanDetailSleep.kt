@@ -120,3 +120,83 @@ private fun BodyDetailSleep(
         }
     }
 }
+
+@RequiresApi(Build.VERSION_CODES.O)
+@Composable
+private fun DetailDataSleep(
+    sleep: DataSleep,
+    modifier: Modifier = Modifier
+) {
+    val tanggalTidur = SleepDateFormatter.formatDate(
+        LocalDate.parse(sleep.sleep_date)
+    )
+
+    val waktuMulai = formatWaktuLokal(sleep.bedtime)
+    val waktuBangun = formatWaktuLokal(sleep.wake_time)
+
+    val kategori = when (sleep.sleep_category) {
+        "Kurang" -> stringResource(R.string.category_less)
+        "Ideal" -> stringResource(R.string.category_ideal)
+        "Berlebih" -> stringResource(R.string.category_excess)
+        else -> sleep.sleep_category
+    }
+
+    val pesanPeringatan = when (sleep.sleep_category) {
+        "Kurang" -> stringResource(R.string.warning_sleep_less)
+        "Berlebih" -> stringResource(R.string.warning_sleep_excess)
+        else -> null
+    }
+
+    Card(
+        modifier = modifier,
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.primaryContainer,
+            contentColor = MaterialTheme.colorScheme.onPrimaryContainer
+        )
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp)
+        ) {
+            BarisDetailSleep(
+                labelResID = R.string.sleep_date,
+                itemDetail = tanggalTidur
+            )
+
+            BarisDetailSleep(
+                labelResID = R.string.bedtime,
+                itemDetail = waktuMulai
+            )
+
+            BarisDetailSleep(
+                labelResID = R.string.wake_time,
+                itemDetail = waktuBangun
+            )
+
+            BarisDetailSleep(
+                labelResID = R.string.duration_minutes,
+                itemDetail = sleep.duration_minutes.toString()
+            )
+
+            BarisDetailSleep(
+                labelResID = R.string.sleep_category,
+                itemDetail = kategori
+            )
+
+            if (sleep.is_warning && pesanPeringatan != null) {
+                Text(
+                    text = pesanPeringatan,
+                    color = MaterialTheme.colorScheme.error,
+                    style = MaterialTheme.typography.bodyMedium
+                )
+            }
+
+            BarisDetailSleep(
+                labelResID = R.string.points_earned,
+                itemDetail = sleep.points_earned.toString()
+            )
+        }
+    }
+}
