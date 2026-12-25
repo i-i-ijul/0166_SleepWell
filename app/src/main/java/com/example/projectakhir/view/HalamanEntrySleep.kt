@@ -57,5 +57,11 @@ fun HalamanEntrySleep(
         factory = PenyediaViewModel.Factory
     )
 ) {
+    val uiState = viewModel.uiStateSleep
+    val detailSleep = uiState.detailSleep
+    val scope = rememberCoroutineScope()
 
+    var tampilDatePicker by remember { mutableStateOf(false) }
+    var tampilBedtimePicker by remember { mutableStateOf(false) }
+    var tampilWakeTimePicker by remember { mutableStateOf(false) }
 
