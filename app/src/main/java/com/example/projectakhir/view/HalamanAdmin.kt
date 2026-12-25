@@ -178,4 +178,36 @@ fun HalamanAdmin(
                     }
                 }
 
+                daftarProdukFilter.isEmpty() -> {
+                    Text(
+                        text = stringResource(R.string.empty_data),
+                        modifier = Modifier.align(Alignment.CenterHorizontally)
+                    )
+                }
+
+                else -> {
+                    LazyColumn(
+                        verticalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        items(
+                            items = daftarProdukFilter,
+                            key = { it.id_product }
+                        ) { produk ->
+
+                            KartuProdukAdmin(
+                                produk = produk,
+                                onEdit = {
+                                    navController.navigate(
+                                        "${DestinasiFormProduk.route}/${produk.id_product}"
+                                    )
+                                },
+                                onDelete = {
+                                    produkDipilih = produk
+                                }
+                            )
+                        }
+                    }
+                }
+            }
+        }
     }
