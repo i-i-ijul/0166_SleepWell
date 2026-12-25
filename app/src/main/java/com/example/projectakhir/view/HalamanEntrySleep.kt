@@ -336,4 +336,48 @@ fun HalamanEntrySleep(
             }
         )
     }
+
+    // Wake Time Picker
+    if (tampilWakeTimePicker) {
+        AlertDialog(
+            onDismissRequest = {
+                tampilWakeTimePicker = false
+            },
+            title = {
+                Text(stringResource(R.string.input_wake_time))
+            },
+            text = {
+                TimePicker(state = wakeTimePickerState)
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        val waktu = String.format(
+                            Locale.getDefault(),
+                            "%02d:%02d",
+                            wakeTimePickerState.hour,
+                            wakeTimePickerState.minute
+                        )
+
+                        viewModel.updateUiState(
+                            detailSleep.copy(wake_time = waktu)
+                        )
+
+                        tampilWakeTimePicker = false
+                    }
+                ) {
+                    Text(stringResource(R.string.confirm))
+                }
+            },
+            dismissButton = {
+                TextButton(
+                    onClick = {
+                        tampilWakeTimePicker = false
+                    }
+                ) {
+                    Text(stringResource(R.string.cancel))
+                }
+            }
+        )
+    }
 }
