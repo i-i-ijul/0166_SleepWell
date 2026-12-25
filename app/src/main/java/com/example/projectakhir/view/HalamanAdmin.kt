@@ -139,4 +139,15 @@ fun HalamanAdmin(
                 },
                 singleLine = true
             )
+
+            Spacer(modifier = Modifier.height(12.dp))
+
+            Button(
+                onClick = {
+                    navController.navigate(DestinasiAdminTransaksi.route)
+                },
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text(stringResource(R.string.transaction_list))
+            }
     }
