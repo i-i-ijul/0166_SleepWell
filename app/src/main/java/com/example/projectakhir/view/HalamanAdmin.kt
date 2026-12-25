@@ -89,4 +89,15 @@ fun HalamanAdmin(
                 title = {
                     Text(stringResource(R.string.home_admin))
                 },
+                actions = {
+                    TextButton(
+                        onClick = {
+                            viewModel.getDataProduk()
+                        }
+                    ) {
+                        Text(stringResource(R.string.refresh))
+                    }
+                }
+            )
+        },
     }
