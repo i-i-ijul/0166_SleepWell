@@ -112,4 +112,31 @@ fun HalamanAdmin(
                 Text("+")
             }
         }
+    ) { innerPadding ->
+
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(innerPadding)
+                .padding(16.dp)
+        ) {
+
+            Text(
+                text = stringResource(R.string.product_detail),
+                style = MaterialTheme.typography.titleLarge
+            )
+
+            Spacer(modifier = Modifier.height(12.dp))
+
+            OutlinedTextField(
+                value = kataKunci,
+                onValueChange = {
+                    kataKunci = it
+                },
+                modifier = Modifier.fillMaxWidth(),
+                label = {
+                    Text(stringResource(R.string.product_search))
+                },
+                singleLine = true
+            )
     }
