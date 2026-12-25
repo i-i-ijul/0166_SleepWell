@@ -74,3 +74,49 @@ fun HalamanDetailSleep(
         )
     }
 }
+
+@RequiresApi(Build.VERSION_CODES.O)
+@Composable
+private fun BodyDetailSleep(
+    uiState: DetailSleepUiState,
+    retryAction: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        when {
+            uiState.isLoading -> {
+                CircularProgressIndicator()
+            }
+
+            uiState.isError -> {
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    Text(
+                        text = uiState.errorMessage
+                            ?: stringResource(R.string.sleep_detail_failed),
+                        color = MaterialTheme.colorScheme.error
+                    )
+
+                    Button(onClick = retryAction) {
+                        Text(stringResource(R.string.retry))
+                    }
+                }
+            }
+
+            uiState.detailSleep != null -> {
+                DetailDataSleep(
+                    sleep = uiState.detailSleep,
+                    modifier = Modifier.fillMaxWidth()
+                )
+            }
+        }
+    }
+}
