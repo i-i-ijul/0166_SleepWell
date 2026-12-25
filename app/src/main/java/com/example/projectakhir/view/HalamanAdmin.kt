@@ -71,3 +71,22 @@ fun HalamanAdmin(
 
     LaunchedEffect(uiState.errorMessage, uiState.successMessage) {
         val pesan = uiState.errorMessage ?: uiState.successMessage
+
+        if (pesan != null) {
+            snackbarHostState.showSnackbar(pesan)
+            viewModel.resetMessage()
+        }
+    }
+
+    val daftarProdukFilter = uiState.daftarProduk.filter { produk ->
+        produk.product_name.contains(kataKunci, ignoreCase = true) ||
+                produk.category.contains(kataKunci, ignoreCase = true)
+    }
+
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = {
+                    Text(stringResource(R.string.home_admin))
+                },
+    }
