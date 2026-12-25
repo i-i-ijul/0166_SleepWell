@@ -225,3 +225,12 @@ private fun BarisDetailSleep(
         )
     }
 }
+
+@RequiresApi(Build.VERSION_CODES.O)
+private fun formatWaktuLokal(waktuUtc: String): String {
+    val waktuLokal = Instant.parse(waktuUtc)
+        .atZone(ZoneId.systemDefault())
+        .toLocalDateTime()
+
+    return SleepDateFormatter.formatTime(waktuLokal)
+}
