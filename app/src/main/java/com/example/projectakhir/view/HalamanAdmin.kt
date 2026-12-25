@@ -55,4 +55,19 @@ fun HalamanAdmin(
     navController: NavHostController,
     viewModel: AdminViewModel = viewModel(factory = PenyediaViewModel.Factory)
 ) {
+    val uiState by viewModel.uiState.collectAsState()
 
+    var kataKunci by rememberSaveable {
+        mutableStateOf("")
+    }
+
+    var produkDipilih by remember {
+        mutableStateOf<DataProduct?>(null)
+    }
+
+    val snackbarHostState = remember {
+        SnackbarHostState()
+    }
+
+    LaunchedEffect(uiState.errorMessage, uiState.successMessage) {
+        val pesan = uiState.errorMessage ?: uiState.successMessage
