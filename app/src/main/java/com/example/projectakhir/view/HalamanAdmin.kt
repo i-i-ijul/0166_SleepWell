@@ -150,4 +150,14 @@ fun HalamanAdmin(
             ) {
                 Text(stringResource(R.string.transaction_list))
             }
+
+            Spacer(modifier = Modifier.height(16.dp))
+
+            when {
+                uiState.isLoading && uiState.daftarProduk.isEmpty() -> {
+                    Text(
+                        text = stringResource(R.string.loading),
+                        modifier = Modifier.align(Alignment.CenterHorizontally)
+                    )
+                }
     }
