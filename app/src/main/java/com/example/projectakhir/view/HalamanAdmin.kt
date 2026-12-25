@@ -246,3 +246,73 @@ fun HalamanAdmin(
         )
     }
 }
+
+@Composable
+private fun KartuProdukAdmin(
+    produk: DataProduct,
+    onEdit: () -> Unit,
+    onDelete: () -> Unit
+) {
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        elevation = CardDefaults.cardElevation(
+            defaultElevation = 3.dp
+        )
+    ) {
+        Column(
+            modifier = Modifier.padding(16.dp)
+        ) {
+
+            Text(
+                text = produk.product_name,
+                style = MaterialTheme.typography.titleMedium
+            )
+
+            Spacer(modifier = Modifier.height(4.dp))
+
+            Text(
+                text = produk.category,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.primary
+            )
+
+            Spacer(modifier = Modifier.height(8.dp))
+
+            Text(
+                text = produk.description,
+                style = MaterialTheme.typography.bodyMedium
+            )
+
+            Spacer(modifier = Modifier.height(8.dp))
+
+            Text(
+                text = "${produk.points_required} ${stringResource(R.string.product_price_points)}"
+            )
+
+            Text(
+                text = "${stringResource(R.string.product_stock)}: ${produk.stock}"
+            )
+
+            Spacer(modifier = Modifier.height(12.dp))
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.End
+            ) {
+                OutlinedButton(
+                    onClick = onEdit
+                ) {
+                    Text(stringResource(R.string.edit))
+                }
+
+                Spacer(modifier = Modifier.padding(horizontal = 4.dp))
+
+                Button(
+                    onClick = onDelete
+                ) {
+                    Text(stringResource(R.string.delete))
+                }
+            }
+        }
+    }
+}
