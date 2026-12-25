@@ -65,3 +65,71 @@ fun HalamanEntrySleep(
     var tampilBedtimePicker by remember { mutableStateOf(false) }
     var tampilWakeTimePicker by remember { mutableStateOf(false) }
 
+    // Date Picker: hanya mengizinkan tanggal sampai hari ini.
+    val datePickerState = rememberDatePickerState(
+        initialSelectedDateMillis = null,
+        yearRange = 1900..Calendar.getInstance().get(Calendar.YEAR),
+        selectableDates = object : SelectableDates {
+            override fun isSelectableDate(utcTimeMillis: Long): Boolean {
+                val today = Calendar.getInstance()
+
+                val todayUtc = Calendar.getInstance(
+                    TimeZone.getTimeZone("UTC")
+                ).apply {
+                    set(Calendar.YEAR, today.get(Calendar.YEAR))
+                    set(Calendar.MONTH, today.get(Calendar.MONTH))
+                    set(
+                        Calendar.DAY_OF_MONTH,
+                        today.get(Calendar.DAY_OF_MONTH)
+                    )
+                    set(Calendar.HOUR_OF_DAY, 0)
+                    set(Calendar.MINUTE, 0)
+                    set(Calendar.SECOND, 0)
+                    set(Calendar.MILLISECOND, 0)
+                }.timeInMillis
+
+                return utcTimeMillis <= todayUtc
+            }
+        }
+    )
+
+    val bedtimePickerState = rememberTimePickerState(
+        is24Hour = true
+    )
+
+    val wakeTimePickerState = rememberTimePickerState(
+        is24Hour = true
+    )
+
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = {
+                    Text(stringResource(R.string.entry_sleep))
+                },
+                navigationIcon = {
+                    TextButton(
+                        onClick = {
+                            navController.popBackStack()
+                        }
+                    ) {
+                        Text(stringResource(R.string.back))
+                    }
+                }
+            )
+        }
+    ) { paddingValues ->
+
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(paddingValues)
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp)
+        ) {
+
+            Text(
+                text = stringResource(R.string.entry_sleep_description),
+                style = MaterialTheme.typography.bodyMedium
+            )
+}
