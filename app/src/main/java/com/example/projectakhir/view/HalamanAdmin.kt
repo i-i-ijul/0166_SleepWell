@@ -100,4 +100,16 @@ fun HalamanAdmin(
                 }
             )
         },
+        snackbarHost = {
+            SnackbarHost(hostState = snackbarHostState)
+        },
+        floatingActionButton = {
+            FloatingActionButton(
+                onClick = {
+                    navController.navigate(DestinasiFormProduk.route)
+                }
+            ) {
+                Text("+")
+            }
+        }
     }
