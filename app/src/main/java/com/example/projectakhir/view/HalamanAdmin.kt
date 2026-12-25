@@ -211,3 +211,38 @@ fun HalamanAdmin(
             }
         }
     }
+
+    produkDipilih?.let { produk ->
+
+        AlertDialog(
+            onDismissRequest = {
+                produkDipilih = null
+            },
+            title = {
+                Text(stringResource(R.string.delete_product))
+            },
+            text = {
+                Text(stringResource(R.string.product_delete_confirmation))
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        viewModel.hapusProduk(produk.id_product)
+                        produkDipilih = null
+                    }
+                ) {
+                    Text(stringResource(R.string.confirm))
+                }
+            },
+            dismissButton = {
+                TextButton(
+                    onClick = {
+                        produkDipilih = null
+                    }
+                ) {
+                    Text(stringResource(R.string.cancel))
+                }
+            }
+        )
+    }
+}
