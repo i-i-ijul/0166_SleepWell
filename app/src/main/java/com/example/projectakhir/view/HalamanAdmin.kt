@@ -160,4 +160,22 @@ fun HalamanAdmin(
                         modifier = Modifier.align(Alignment.CenterHorizontally)
                     )
                 }
+
+                uiState.errorMessage != null && uiState.daftarProduk.isEmpty() -> {
+                    Text(
+                        text = uiState.errorMessage ?: "",
+                        color = MaterialTheme.colorScheme.error
+                    )
+
+                    Spacer(modifier = Modifier.height(8.dp))
+
+                    Button(
+                        onClick = {
+                            viewModel.getDataProduk()
+                        }
+                    ) {
+                        Text(stringResource(R.string.refresh))
+                    }
+                }
+
     }
