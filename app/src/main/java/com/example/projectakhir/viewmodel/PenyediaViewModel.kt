@@ -17,5 +17,11 @@ fun CreationExtras.aplikasiSleepWell(): AplikasiSleepWell =
 object PenyediaViewModel {
     @RequiresApi(Build.VERSION_CODES.O)
     val Factory = viewModelFactory {
-
+        initializer {
+            LoginViewModel(
+                repositoriDataUser = aplikasiSleepWell()
+                    .container.repositoriDataUser,
+                tokenManager = aplikasiSleepWell()
+                    .container.tokenManager
+            )
 }
