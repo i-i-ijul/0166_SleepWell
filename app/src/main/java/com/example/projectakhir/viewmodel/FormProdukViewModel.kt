@@ -70,4 +70,11 @@ class FormProdukViewModel(
             errorMessage = null
         )
     }
+
+    fun onStokChange(value: String) {
+        _uiState.value = _uiState.value.copy(
+            stok = value,
+            errorMessage = null
+        )
+    }
 }
