@@ -388,6 +388,11 @@ private fun RingkasanLaporan(
                     text = stringResource(R.string.total_points)
                 )
 
-
+                Text(
+                    text = report.total_points.toString(),
+                    style = MaterialTheme.typography.headlineMedium
+                )
+            }
+        }
 }
 }
