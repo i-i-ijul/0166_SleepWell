@@ -144,5 +144,22 @@ fun HalamanFormProduk(
                         singleLine = true,
                         enabled = !uiState.isSaving
                     )
+
+                    OutlinedTextField(
+                        value = uiState.poin,
+                        onValueChange = viewModel::onPoinChange,
+                        modifier = Modifier.fillMaxWidth(),
+                        label = {
+                            Text(stringResource(R.string.product_price_points))
+                        },
+                        placeholder = {
+                            Text(stringResource(R.string.input_product_points))
+                        },
+                        keyboardOptions = KeyboardOptions(
+                            keyboardType = KeyboardType.Number
+                        ),
+                        singleLine = true,
+                        enabled = !uiState.isSaving
+                    )
     }
 }
