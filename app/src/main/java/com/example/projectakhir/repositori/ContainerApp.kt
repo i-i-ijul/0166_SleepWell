@@ -89,4 +89,49 @@ class ContainerSleepWell(
             .client(okHttpClient)
             .build()
     }
+
+    // API SERVICES
+
+    private val retrofitServiceUser: UserApiService by lazy {
+        retrofitUser.create(UserApiService::class.java)
+    }
+
+    private val retrofitServiceSleep: SleepApiService by lazy {
+        retrofitSleepWell.create(SleepApiService::class.java)
+    }
+
+    private val retrofitServiceProduct: ProductApiService by lazy {
+        retrofitSleepWell.create(ProductApiService::class.java)
+    }
+
+    private val retrofitServiceRedemption: RedemptionApiService by lazy {
+        retrofitSleepWell.create(RedemptionApiService::class.java)
+    }
+
+    private val retrofitServiceReport: ReportApiService by lazy {
+        retrofitSleepWell.create(ReportApiService::class.java)
+    }
+
+    // REPOSITORY IMPLEMENTATIONS
+
+    override val repositoriDataUser: RepositoriDataUser by lazy {
+        JaringanRepositoriDataUser(retrofitServiceUser)
+    }
+
+    override val repositoriDataSleep: RepositoriDataSleep by lazy {
+        JaringanRepositoriDataSleep(retrofitServiceSleep)
+    }
+
+    override val repositoriDataProduct: RepositoriDataProduct by lazy {
+        JaringanRepositoriDataProduct(retrofitServiceProduct)
+    }
+
+    override val repositoriDataRedemption: RepositoriDataRedemption by lazy {
+        JaringanRepositoriDataRedemption(retrofitServiceRedemption)
+    }
+
+    override val repositoriDataReport: RepositoriDataReport by lazy {
+        JaringanRepositoriDataReport(retrofitServiceReport)
+    }
+}
 }
