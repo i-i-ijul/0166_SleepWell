@@ -200,4 +200,14 @@ private fun KartuProduk(
                 text = produk.product_name,
                 style = MaterialTheme.typography.titleMedium
             )
+
+            Spacer(modifier = Modifier.height(6.dp))
+
+            Text(
+                text = produk.description,
+                style = MaterialTheme.typography.bodyMedium
+            )
+
+            Spacer(modifier = Modifier.height(8.dp))
+
 }
