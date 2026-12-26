@@ -111,4 +111,14 @@ fun HalamanLogin(
             )
 
             Spacer(modifier = Modifier.width(4.dp))
+
+            TextButton(
+                onClick = onRegisterClick
+            ) {
+                Text(
+                    text = stringResource(R.string.register_here)
+                )
+            }
+        }
+    }
 }
