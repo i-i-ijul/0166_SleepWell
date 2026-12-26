@@ -179,6 +179,39 @@ fun HalamanFormProduk(
                         enabled = !uiState.isSaving
                     )
 
+                    if (uiState.errorMessage != null) {
+                        Text(
+                            text = uiState.errorMessage.orEmpty(),
+                            color = MaterialTheme.colorScheme.error,
+                            style = MaterialTheme.typography.bodyMedium
+                        )
+                    }
 
+                    Button(
+                        onClick = {
+                            viewModel.simpanProduk()
+                        },
+                        modifier = Modifier.fillMaxWidth(),
+                        enabled = !uiState.isSaving
+                    ) {
+                        if (uiState.isSaving) {
+                            CircularProgressIndicator()
+                        } else {
+                            Text(stringResource(R.string.save))
+                        }
+                    }
+
+                    TextButton(
+                        onClick = {
+                            navController.popBackStack()
+                        },
+                        modifier = Modifier.fillMaxWidth(),
+                        enabled = !uiState.isSaving
+                    ) {
+                        Text(stringResource(R.string.cancel))
+                    }
+                }
+            }
+        }
     }
 }
