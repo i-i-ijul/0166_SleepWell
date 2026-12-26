@@ -228,6 +228,21 @@ fun HalamanHome(
                                     }
                                 }
 
+                                // POIN DIPEROLEH
+                                Column(
+                                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                                ) {
+                                    Text(
+                                        text = stringResource(R.string.points_earned),
+                                        style = MaterialTheme.typography.labelMedium,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
 
+                                    Text(
+                                        text = "${sleep.points_earned}",
+                                        style = MaterialTheme.typography.bodyLarge,
+                                        fontWeight = FontWeight.SemiBold
+                                    )
+                                }
 
 }
