@@ -217,4 +217,19 @@ private fun KartuProduk(
             )
 
             Spacer(modifier = Modifier.height(8.dp))
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                Column {
+                    Text(
+                        text = stringResource(R.string.product_price_points),
+                        style = MaterialTheme.typography.labelMedium
+                    )
+                    Text(
+                        text = "${produk.points_required} poin",
+                        style = MaterialTheme.typography.bodyLarge
+                    )
+                }
 }
