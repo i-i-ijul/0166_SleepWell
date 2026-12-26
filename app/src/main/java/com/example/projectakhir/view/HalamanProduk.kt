@@ -74,6 +74,17 @@ fun HalamanProduk(
                     Text(
                         text = stringResource(R.string.product_catalog)
                     )
+                },
+                navigationIcon = {
+                    TextButton(
+                        onClick = {
+                            navController.popBackStack()
+                        }
+                    ) {
+                        Text(stringResource(R.string.back))
+                    }
                 }
+            )
+        }
     )
 }
