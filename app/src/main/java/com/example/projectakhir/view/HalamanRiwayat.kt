@@ -166,5 +166,10 @@ private fun KartuRiwayatRedemption(
                 text = "ID Produk: ${redemption.id_product}",
                 style = MaterialTheme.typography.bodyMedium
             )
+
+            Text(
+                text = "Poin digunakan: ${redemption.points_spent}",
+                style = MaterialTheme.typography.bodyLarge
+            )
     }
 }
