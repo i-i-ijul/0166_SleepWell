@@ -108,5 +108,22 @@ fun HalamanRegister(
 
         Spacer(modifier = Modifier.height(16.dp))
 
+        OutlinedTextField(
+            value = confirmPassword,
+            onValueChange = { confirmPassword = it },
+            label = {
+                Text(stringResource(R.string.confirm_password))
+            },
+            placeholder = {
+                Text(stringResource(R.string.input_confirm_password))
+            },
+            modifier = Modifier.fillMaxWidth(),
+            visualTransformation = PasswordVisualTransformation(),
+            keyboardOptions = KeyboardOptions(
+                keyboardType = KeyboardType.Password
+            ),
+            singleLine = true
+        )
 
+        Spacer(modifier = Modifier.height(24.dp))
 }
