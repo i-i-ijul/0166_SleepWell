@@ -1,3 +1,4 @@
+
 package com.example.projectakhir.view
 
 import androidx.compose.foundation.layout.Arrangement
@@ -27,6 +28,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import com.example.projectakhir.R
+import com.example.projectakhir.uicontroller.DialogNotifikasi
 
 @Composable
 fun HalamanRegister(
@@ -37,6 +39,17 @@ fun HalamanRegister(
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     var confirmPassword by remember { mutableStateOf("") }
+
+    var pesanValidasi by remember { mutableStateOf<String?>(null) }
+
+    // Mengambil seluruh pesan validasi dari strings.xml
+    val errorNama = stringResource(R.string.error_empty_name)
+    val errorEmail = stringResource(R.string.error_empty_email)
+    val errorEmailInvalid = stringResource(R.string.error_invalid_email)
+    val errorPassword = stringResource(R.string.error_empty_password)
+    val errorKonfirmasi = stringResource(R.string.error_empty_field)
+    val errorPasswordMismatch =
+        stringResource(R.string.error_password_mismatch)
 
     Column(
         modifier = Modifier
@@ -53,9 +66,12 @@ fun HalamanRegister(
 
         Spacer(modifier = Modifier.height(32.dp))
 
+        // NAMA
         OutlinedTextField(
             value = nama,
-            onValueChange = { nama = it },
+            onValueChange = {
+                nama = it
+            },
             label = {
                 Text(stringResource(R.string.name))
             },
@@ -71,9 +87,12 @@ fun HalamanRegister(
 
         Spacer(modifier = Modifier.height(16.dp))
 
+        // EMAIL
         OutlinedTextField(
             value = email,
-            onValueChange = { email = it },
+            onValueChange = {
+                email = it
+            },
             label = {
                 Text(stringResource(R.string.email))
             },
@@ -89,9 +108,12 @@ fun HalamanRegister(
 
         Spacer(modifier = Modifier.height(16.dp))
 
+        // PASSWORD
         OutlinedTextField(
             value = password,
-            onValueChange = { password = it },
+            onValueChange = {
+                password = it
+            },
             label = {
                 Text(stringResource(R.string.password))
             },
@@ -108,9 +130,12 @@ fun HalamanRegister(
 
         Spacer(modifier = Modifier.height(16.dp))
 
+        // KONFIRMASI PASSWORD
         OutlinedTextField(
             value = confirmPassword,
-            onValueChange = { confirmPassword = it },
+            onValueChange = {
+                confirmPassword = it
+            },
             label = {
                 Text(stringResource(R.string.confirm_password))
             },
@@ -127,30 +152,48 @@ fun HalamanRegister(
 
         Spacer(modifier = Modifier.height(24.dp))
 
+        // TOMBOL REGISTER
         Button(
             onClick = {
-                onRegister(nama, email, password)
+                pesanValidasi = when {
+                    nama.isBlank() -> errorNama
+
+                    email.isBlank() -> errorEmail
+
+                    !android.util.Patterns.EMAIL_ADDRESS
+                        .matcher(email.trim())
+                        .matches() -> errorEmailInvalid
+
+                    password.isBlank() -> errorPassword
+
+                    confirmPassword.isBlank() -> errorKonfirmasi
+
+                    password != confirmPassword -> errorPasswordMismatch
+
+                    else -> null
+                }
+
+                if (pesanValidasi == null) {
+                    onRegister(
+                        nama.trim(),
+                        email.trim(),
+                        password
+                    )
+                }
             },
-            modifier = Modifier.fillMaxWidth(),
-            enabled = nama.isNotBlank() &&
-                    email.isNotBlank() &&
-                    password.isNotBlank() &&
-                    confirmPassword.isNotBlank() &&
-                    password == confirmPassword
+            modifier = Modifier.fillMaxWidth()
         ) {
             Text(stringResource(R.string.register_button))
         }
 
         Spacer(modifier = Modifier.height(16.dp))
 
+        // KEMBALI KE LOGIN
         Row(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.Center
         ) {
-            Text(
-                text = stringResource(R.string.have_account),
-                style = MaterialTheme.typography.bodyMedium
-            )
+            Text(stringResource(R.string.have_account))
 
             Spacer(modifier = Modifier.width(4.dp))
 
@@ -160,5 +203,16 @@ fun HalamanRegister(
                 Text(stringResource(R.string.login_here))
             }
         }
+    }
+
+    // POPUP VALIDASI INPUT
+    pesanValidasi?.let { pesan ->
+        DialogNotifikasi(
+            pesan = pesan,
+            berhasil = false,
+            onDismiss = {
+                pesanValidasi = null
+            }
+        )
     }
 }
