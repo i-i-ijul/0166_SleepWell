@@ -119,4 +119,11 @@ class AdminTransaksiViewModel(
             }
         }
     }
+
+    fun resetMessage() {
+        _uiState.value = _uiState.value.copy(
+            errorMessage = null,
+            successMessage = null
+        )
+    }
 }
