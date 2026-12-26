@@ -73,4 +73,50 @@ class AdminTransaksiViewModel(
         }
     }
 
+    fun selesaikanTransaksi(idTransaksi: Int) {
+        if (_uiState.value.isUpdating) return
+
+        viewModelScope.launch {
+            _uiState.value = _uiState.value.copy(
+                isUpdating = true,
+                transaksiSedangDiupdate = idTransaksi,
+                errorMessage = null,
+                successMessage = null
+            )
+
+            try {
+                val dataStatus = UpdateRedemptionStatusRequest(
+                    status = "Selesai"
+                )
+
+                val response = repositoriDataRedemption.editStatusRedemption(
+                    id = idTransaksi,
+                    dataStatus = dataStatus
+                )
+
+                if (response.isSuccessful) {
+                    _uiState.value = _uiState.value.copy(
+                        isUpdating = false,
+                        transaksiSedangDiupdate = null,
+                        successMessage = "Transaksi #$idTransaksi berhasil diselesaikan."
+                    )
+
+                    getDataTransaksi()
+                } else {
+                    _uiState.value = _uiState.value.copy(
+                        isUpdating = false,
+                        transaksiSedangDiupdate = null,
+                        errorMessage = "Gagal memperbarui status: ${response.code()}"
+                    )
+                }
+            } catch (e: Exception) {
+                _uiState.value = _uiState.value.copy(
+                    isUpdating = false,
+                    transaksiSedangDiupdate = null,
+                    errorMessage = e.message
+                        ?: "Terjadi kesalahan saat memperbarui status."
+                )
+            }
+        }
+    }
 }
