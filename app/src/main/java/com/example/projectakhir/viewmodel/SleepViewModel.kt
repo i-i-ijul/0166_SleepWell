@@ -25,4 +25,14 @@ class SleepViewModel(
     var errorMessage by mutableStateOf<String?>(null)
         private set
 
+    private fun validasiInput(
+        uiState: DetailSleep = uiStateSleep.detailSleep
+    ): Boolean {
+        return with(uiState) {
+            sleep_date.isNotBlank() &&
+                    bedtime.isNotBlank() &&
+                    wake_time.isNotBlank()
+        }
+    }
+
 }
