@@ -122,6 +122,17 @@ fun HalamanLaporan(
                     Text(
                         text = stringResource(R.string.report_title)
                     )
+                },
+                navigationIcon = {
+                    TextButton(
+                        onClick = {
+                            navController?.popBackStack()
+                        }
+                    ) {
+                        Text(stringResource(R.string.back))
+                    }
                 }
+            )
+        }
     )
 }
