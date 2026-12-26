@@ -67,5 +67,78 @@ fun HalamanRiwayat(
                 }
             )
         }
-    )
+    ) { paddingValues ->
+
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(paddingValues)
+                .padding(16.dp)
+        ) {
+
+            when {
+                uiState.isLoading && uiState.daftarRiwayat.isEmpty() -> {
+                    Column(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ) {
+                        CircularProgressIndicator()
+
+                        Spacer(modifier = Modifier.height(8.dp))
+
+                        Text(stringResource(R.string.loading))
+                    }
+                }
+
+                uiState.errorMessage != null &&
+                        uiState.daftarRiwayat.isEmpty() -> {
+                    Column(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.Center
+                    ) {
+                        Text(
+                            text = uiState.errorMessage.orEmpty(),
+                            color = MaterialTheme.colorScheme.error
+                        )
+
+                        Spacer(modifier = Modifier.height(12.dp))
+
+                        Button(
+                            onClick = {
+                                viewModel.getRiwayatRedemption()
+                            }
+                        ) {
+                            Text(stringResource(R.string.refresh))
+                        }
+                    }
+                }
+
+                uiState.daftarRiwayat.isEmpty() -> {
+                    Text(
+                        text = stringResource(R.string.no_redemption_history),
+                        modifier = Modifier.padding(8.dp)
+                    )
+                }
+
+                else -> {
+                    LazyColumn(
+                        modifier = Modifier.fillMaxSize(),
+                        contentPadding = PaddingValues(bottom = 16.dp),
+                        verticalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        items(
+                            items = uiState.daftarRiwayat,
+                            key = { it.id_transaksi }
+                        ) { redemption ->
+
+                            KartuRiwayatRedemption(
+                                redemption = redemption
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
 }
