@@ -2,8 +2,7 @@ Progress Mingguan (Weekly Progress)
 
 Berikut adalah linimasa pengembangan proyek SleepWell yang direkonstruksi berdasarkan tanggal dan riwayat Git commit pada branch master. Pembagian minggu menggunakan kalender penuh (Senin–Minggu).
 
-📅 Minggu 1 (14 Desember 2026 - 20 Desember 2026)
-Aktivitas repository dimulai pada 19 Desember 2026.
+📅 Minggu 1 (19 Desember 2026 - 20 Desember 2026)
 - Setup Package ApiService (kode hash commitnya ketimpa di repo sebelumnya yang udah rusak): Method CRUD/Post, Get, Put, Delete untuk setiap modeldata.
 - AuthInterceptor di dalam apiservice: Untuk menyimpan bearer token di setiap akun.
 - Setup package ModelData:
@@ -21,8 +20,7 @@ Aktivitas repository dimulai pada 19 Desember 2026.
 - Setup TokenManager:
   - (e82e143): Menambahkan class TokenManager untuk menyimpan jwt_token secara otomatis.
 
-📅 Minggu 2 (21 Desember 2026 - 27 Desember 2026)
-Aktivitas commit pada minggu ini tercatat pada 24–26 Desember 2026, dengan total 278 commit.
+📅 Minggu 2 (25 Desember 2026 - 27 Desember 2026)
 - Setup navigasi dan struktur aplikasi:
   - (30d9814, 6e1a712, 826203a, 72054a6, 4133dbb): Membuat SleepWellApp, HostNavigasi, NavHost, serta menetapkan halaman login sebagai halaman awal.
   - (b8fc937, 1a55266, 0c461ee, 9f95ab1, 55b8f0b, 3b6933a, 6a656b2, c8476d5, 1f488b7, e6cce1c, 41acc5d, 7753ebe, 8442ac6, 331c58f, 55687bd, 4bbabde, 4bb4023, 68cdd5a): Menambahkan destinasi dan rute untuk halaman autentikasi, home user/admin, pencatatan dan detail tidur, laporan, katalog dan detail produk, redemption, riwayat, transaksi admin, serta form produk.
