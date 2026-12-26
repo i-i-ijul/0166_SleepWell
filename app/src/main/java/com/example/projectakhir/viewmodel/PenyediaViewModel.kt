@@ -56,4 +56,11 @@ object PenyediaViewModel {
                     .container.repositoriDataProduct
             )
         }
+        initializer {
+            DetailProdukViewModel(
+                savedStateHandle = createSavedStateHandle(),
+                repositoriDataProduct = aplikasiSleepWell()
+                    .container.repositoriDataProduct
+            )
+        }
 }
