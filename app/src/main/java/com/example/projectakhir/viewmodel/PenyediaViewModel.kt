@@ -24,4 +24,11 @@ object PenyediaViewModel {
                 tokenManager = aplikasiSleepWell()
                     .container.tokenManager
             )
+        }
+        initializer {
+            RegisterViewModel(
+                repositoriDataAccount = aplikasiSleepWell()
+                    .container.repositoriDataUser
+            )
+        }
 }
