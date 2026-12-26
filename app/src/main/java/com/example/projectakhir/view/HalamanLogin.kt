@@ -88,4 +88,17 @@ fun HalamanLogin(
 
         Spacer(modifier = Modifier.height(24.dp))
 
+        Button(
+            onClick = {
+                onLogin(email, password)
+            },
+            modifier = Modifier.fillMaxWidth(),
+            enabled = email.isNotBlank() &&
+                    password.isNotBlank()
+        ) {
+            Text(stringResource(R.string.login_button))
+        }
+
+        Spacer(modifier = Modifier.height(16.dp))
+
 }
