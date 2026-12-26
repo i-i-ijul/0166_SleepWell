@@ -171,5 +171,12 @@ private fun KartuRiwayatRedemption(
                 text = "Poin digunakan: ${redemption.points_spent}",
                 style = MaterialTheme.typography.bodyLarge
             )
+
+            Text(
+                text = "Status: ${redemption.status}",
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.primary
+            )
+        }
     }
 }
