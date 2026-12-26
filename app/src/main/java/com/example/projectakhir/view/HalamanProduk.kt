@@ -118,5 +118,22 @@ fun HalamanProduk(
                         CircularProgressIndicator()
                         Spacer(modifier = Modifier.height(8.dp))
                         Text(stringResource(R.string.loading))
+                    }
+                }
+
+                uiState.errorMessage != null &&
+                        uiState.daftarProduk.isEmpty() -> {
+
+                    Column(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.Center
+                    ) {
+                        Text(
+                            text = uiState.errorMessage.orEmpty(),
+                            color = MaterialTheme.colorScheme.error
+                        )
+
+                        Spacer(modifier = Modifier.height(12.dp))
 
 }
