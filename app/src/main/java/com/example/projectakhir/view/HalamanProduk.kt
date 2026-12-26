@@ -232,4 +232,20 @@ private fun KartuProduk(
                         style = MaterialTheme.typography.bodyLarge
                     )
                 }
+
+                Column(
+                    horizontalAlignment = Alignment.End
+                ) {
+                    Text(
+                        text = stringResource(R.string.product_stock),
+                        style = MaterialTheme.typography.labelMedium
+                    )
+                    Text(
+                        text = produk.stock.toString(),
+                        style = MaterialTheme.typography.bodyLarge
+                    )
+                }
+            }
+        }
+    }
 }
