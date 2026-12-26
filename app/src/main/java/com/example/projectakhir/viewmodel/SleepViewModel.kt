@@ -1,6 +1,8 @@
 
 package com.example.projectakhir.viewmodel
 
+import android.os.Build
+import androidx.annotation.RequiresApi
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -43,6 +45,7 @@ class SleepViewModel(
         errorMessage = null
     }
 
+    @RequiresApi(Build.VERSION_CODES.O)
     suspend fun addSleep(): Boolean {
         if (!validasiInput()) return false
         if (isSaving) return false

@@ -14,20 +14,27 @@ import retrofit2.http.Path
 
 interface ProductApiService {
 
-    // Mengambil seluruh produk
     @GET("products")
     suspend fun getProduct(): Response<ProductResponse>
 
-    // Mengambil detail produk berdasarkan ID
-    @GET("products/{id_product}")
-    suspend fun getProductById(
-        @Path("id_product") id_product: Int
-    ): Response<ProductDetailResponse>
-
-    // Menambahkan produk baru
     @POST("products")
     suspend fun postProduct(
         @Body dataProduct: ProductRequest
     ): Response<Void>
 
+    @GET("products/{id}")
+    suspend fun getProductById(
+        @Path("id") id: Int
+    ): Response<ProductDetailResponse>
+
+    @PUT("products/{id}")
+    suspend fun putProduct(
+        @Path("id") id: Int,
+        @Body dataProduct: ProductRequest
+    ): Response<Void>
+
+    @DELETE("products/{id}")
+    suspend fun deleteProduct(
+        @Path("id") id: Int
+    ): Response<Void>
 }

@@ -36,3 +36,17 @@ data class RegisterResponse(
     val message: String,
     val data: DataUser
 )
+
+@Serializable
+data class DataRegister(
+    val nama: String = "",
+    val email: String = "",
+    val password: String = ""
+)
+
+@Serializable
+data class UserProfileResponse(
+    val success: Boolean,
+    val message: String,
+    val data: DataUser
+)
