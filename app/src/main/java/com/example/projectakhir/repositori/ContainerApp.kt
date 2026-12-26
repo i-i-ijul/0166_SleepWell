@@ -30,4 +30,13 @@ class ContainerSleepWell(
     context: Context
 ) : AppContainer {
 
+    private val appContext = context.applicationContext
+
+    // BASE URL
+    private val baseUrlUser =
+        "http://127.0.0.1:3000/api/v1/auth/"
+
+    private val baseUrlSleepWell =
+        "http://127.0.0.1:3000/api/v1/"
+
 }
