@@ -36,4 +36,19 @@ class RedemptionViewModel(
     init {
         loadUser()
     }
+
+    fun loadUser() {
+        viewModelScope.launch {
+            // Tampilkan data pengguna yang tersimpan terlebih dahulu.
+            val cachedUser = tokenManager.getUser()
+
+            uiStateRedemption = uiStateRedemption.copy(
+                user = cachedUser,
+                isLoadingUser = true,
+                userErrorMessage = null
+            )
+
+            refreshUserProfile()
+        }
+    }
 }
