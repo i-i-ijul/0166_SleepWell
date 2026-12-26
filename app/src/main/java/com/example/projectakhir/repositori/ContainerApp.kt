@@ -1,0 +1,27 @@
+
+package com.example.projectakhir.repositori
+
+import android.app.Application
+import android.content.Context
+import com.example.projectakhir.apiservice.AuthInterceptor
+import com.example.projectakhir.apiservice.UserApiService
+import com.example.projectakhir.apiservice.SleepApiService
+import com.example.projectakhir.apiservice.ProductApiService
+import com.example.projectakhir.apiservice.RedemptionApiService
+import com.example.projectakhir.apiservice.ReportApiService
+import com.jakewharton.retrofit2.converter.kotlinx.serialization.asConverterFactory
+import kotlinx.serialization.json.Json
+import okhttp3.MediaType.Companion.toMediaType
+import okhttp3.OkHttpClient
+import okhttp3.logging.HttpLoggingInterceptor
+import retrofit2.Retrofit
+
+interface AppContainer {
+    val tokenManager: TokenManager
+
+    val repositoriDataUser: RepositoriDataUser
+    val repositoriDataSleep: RepositoriDataSleep
+    val repositoriDataProduct: RepositoriDataProduct
+    val repositoriDataRedemption: RepositoriDataRedemption
+    val repositoriDataReport: RepositoriDataReport
+}
