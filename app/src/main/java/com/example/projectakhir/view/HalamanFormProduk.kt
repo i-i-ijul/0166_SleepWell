@@ -120,5 +120,18 @@ fun HalamanFormProduk(
                         enabled = !uiState.isSaving
                     )
 
+                    OutlinedTextField(
+                        value = uiState.deskripsi,
+                        onValueChange = viewModel::onDeskripsiChange,
+                        modifier = Modifier.fillMaxWidth(),
+                        label = {
+                            Text(stringResource(R.string.product_description))
+                        },
+                        placeholder = {
+                            Text(stringResource(R.string.input_product_description))
+                        },
+                        minLines = 3,
+                        enabled = !uiState.isSaving
+                    )
     }
 }
