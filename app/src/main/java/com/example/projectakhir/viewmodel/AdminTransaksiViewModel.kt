@@ -19,4 +19,15 @@ data class AdminTransaksiUiState(
     val errorMessage: String? = null,
     val successMessage: String? = null
 )
+
+class AdminTransaksiViewModel(
+    private val repositoriDataRedemption: RepositoriDataRedemption
+) : ViewModel() {
+
+    private val _uiState = MutableStateFlow(AdminTransaksiUiState())
+    val uiState: StateFlow<AdminTransaksiUiState> = _uiState.asStateFlow()
+
+    init {
+        getDataTransaksi()
+    }
 }
