@@ -166,4 +166,20 @@ fun HalamanHome(
                                     fontWeight = FontWeight.SemiBold
                                 )
 
+                                Text(
+                                    text = sleep.sleep_date,
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+
+                                Text(
+                                    text = formatDurasiTidur(
+                                        sleep.duration_minutes
+                                    ),
+                                    style = MaterialTheme.typography.headlineMedium,
+                                    fontWeight = FontWeight.Bold
+                                )
+
+
+
 }
