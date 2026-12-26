@@ -369,5 +369,12 @@ private fun RingkasanLaporan(
                 Text(
                     text = stringResource(R.string.total_sleep_duration)
                 )
+
+                Text(
+                    text = formatDurasi(report.total_duration_minutes),
+                    style = MaterialTheme.typography.titleLarge
+                )
+
+
 }
 }
