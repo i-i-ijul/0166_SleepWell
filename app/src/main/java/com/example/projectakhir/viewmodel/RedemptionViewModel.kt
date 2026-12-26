@@ -23,4 +23,17 @@ data class RedemptionUiState(
     val errorMessage: String? = null,
     val userErrorMessage: String? = null
 )
+
+class RedemptionViewModel(
+    private val repositoriDataRedemption: RepositoriDataRedemption,
+    private val tokenManager: TokenManager,
+    private val repositoriDataUser: RepositoriDataUser
+) : ViewModel() {
+
+    var uiStateRedemption by mutableStateOf(RedemptionUiState())
+        private set
+
+    init {
+        loadUser()
+    }
 }
