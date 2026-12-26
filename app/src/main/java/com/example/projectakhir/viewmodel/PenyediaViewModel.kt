@@ -50,4 +50,10 @@ object PenyediaViewModel {
                     .container.repositoriDataProduct
             )
         }
+        initializer {
+            ProdukViewModel(
+                repositoriDataProduct = aplikasiSleepWell()
+                    .container.repositoriDataProduct
+            )
+        }
 }
