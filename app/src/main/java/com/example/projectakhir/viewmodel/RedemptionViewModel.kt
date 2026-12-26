@@ -51,4 +51,44 @@ class RedemptionViewModel(
             refreshUserProfile()
         }
     }
+
+    private suspend fun refreshUserProfile(): Boolean {
+        return try {
+            val response = repositoriDataUser.getMe()
+            val body = response.body()
+
+            if (response.isSuccessful && body != null && body.success) {
+                tokenManager.saveUser(body.data)
+
+                uiStateRedemption = uiStateRedemption.copy(
+                    user = body.data,
+                    isLoadingUser = false,
+                    userErrorMessage = null
+                )
+
+                true
+            } else {
+                uiStateRedemption = uiStateRedemption.copy(
+                    isLoadingUser = false,
+                    userErrorMessage = "Gagal memperbarui data pengguna."
+                )
+
+                false
+            }
+        } catch (e: IOException) {
+            uiStateRedemption = uiStateRedemption.copy(
+                isLoadingUser = false,
+                userErrorMessage = "Tidak dapat memperbarui data pengguna. Periksa koneksi internet."
+            )
+
+            false
+        } catch (e: Exception) {
+            uiStateRedemption = uiStateRedemption.copy(
+                isLoadingUser = false,
+                userErrorMessage = "Terjadi kesalahan saat mengambil data pengguna."
+            )
+
+            false
+        }
+    }
 }
