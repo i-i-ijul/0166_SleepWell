@@ -136,4 +136,13 @@ fun HalamanProduk(
 
                         Spacer(modifier = Modifier.height(12.dp))
 
+                        Button(
+                            onClick = {
+                                viewModel.getDataProduk()
+                            }
+                        ) {
+                            Text(stringResource(R.string.refresh))
+                        }
+                    }
+                }
 }
