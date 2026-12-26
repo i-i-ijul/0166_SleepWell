@@ -106,5 +106,19 @@ fun HalamanFormProduk(
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
 
+                    OutlinedTextField(
+                        value = uiState.namaProduk,
+                        onValueChange = viewModel::onNamaProdukChange,
+                        modifier = Modifier.fillMaxWidth(),
+                        label = {
+                            Text(stringResource(R.string.product_name))
+                        },
+                        placeholder = {
+                            Text(stringResource(R.string.input_product_name))
+                        },
+                        singleLine = true,
+                        enabled = !uiState.isSaving
+                    )
 
+    }
 }
