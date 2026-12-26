@@ -14,4 +14,8 @@ fun CreationExtras.aplikasiSleepWell(): AplikasiSleepWell =
     (this[ViewModelProvider.AndroidViewModelFactory.APPLICATION_KEY]
             as AplikasiSleepWell)
 
+object PenyediaViewModel {
+    @RequiresApi(Build.VERSION_CODES.O)
+    val Factory = viewModelFactory {
+
 }
