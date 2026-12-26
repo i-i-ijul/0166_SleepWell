@@ -180,6 +180,12 @@ fun HalamanHome(
                                     fontWeight = FontWeight.Bold
                                 )
 
-
+                                Text(
+                                    text = stringResource(
+                                        R.string.sleep_category_label,
+                                        getKategoriTidur(sleep.sleep_category)
+                                    ),
+                                    style = MaterialTheme.typography.bodyMedium
+                                )
 
 }
