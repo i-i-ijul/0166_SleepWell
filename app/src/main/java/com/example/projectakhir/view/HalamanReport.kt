@@ -412,5 +412,36 @@ private fun RingkasanLaporan(
                 Text("Berlebih: ${report.category_summary.berlebih}")
             }
         }
-}
+
+        Text(
+            text = stringResource(R.string.sleep_history),
+            style = MaterialTheme.typography.titleMedium
+        )
+
+        if (report.sleep_logs.isEmpty()) {
+            Text(stringResource(R.string.no_sleep_records))
+        } else {
+            report.sleep_logs.forEach { sleep ->
+                Card(
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Column(
+                        modifier = Modifier.padding(16.dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        Text(
+                            text = sleep.sleep_date,
+                            style = MaterialTheme.typography.titleMedium
+                        )
+
+                        Text("Waktu tidur: ${sleep.bedtime}")
+                        Text("Waktu bangun: ${sleep.wake_time}")
+                        Text("Durasi: ${formatDurasi(sleep.duration_minutes)}")
+                        Text("Kategori: ${sleep.sleep_category}")
+                        Text("Poin: ${sleep.points_earned}")
+                    }
+                }
+            }
+        }
+    }
 }
