@@ -161,5 +161,24 @@ fun HalamanFormProduk(
                         singleLine = true,
                         enabled = !uiState.isSaving
                     )
+
+                    OutlinedTextField(
+                        value = uiState.stok,
+                        onValueChange = viewModel::onStokChange,
+                        modifier = Modifier.fillMaxWidth(),
+                        label = {
+                            Text(stringResource(R.string.product_stock))
+                        },
+                        placeholder = {
+                            Text(stringResource(R.string.input_product_stock))
+                        },
+                        keyboardOptions = KeyboardOptions(
+                            keyboardType = KeyboardType.Number
+                        ),
+                        singleLine = true,
+                        enabled = !uiState.isSaving
+                    )
+
+
     }
 }
