@@ -152,5 +152,31 @@ fun HalamanProduk(
                         modifier = Modifier.padding(8.dp)
                     )
                 }
+
+                else -> {
+                    LazyColumn(
+                        modifier = Modifier.fillMaxSize(),
+                        contentPadding = PaddingValues(bottom = 16.dp),
+                        verticalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        items(
+                            items = daftarProduk,
+                            key = { it.id_product }
+                        ) { produk ->
+
+                            KartuProduk(
+                                produk = produk,
+                                onClick = {
+                                    navController.navigate(
+                                        "${DestinasiDetailProduk.route}/${produk.id_product}"
+                                    )
+                                }
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
 }
 }
