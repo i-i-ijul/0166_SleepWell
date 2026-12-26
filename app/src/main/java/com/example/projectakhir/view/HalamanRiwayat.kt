@@ -44,3 +44,28 @@ fun HalamanRiwayat(
         factory = PenyediaViewModel.Factory
     )
 ) {
+    val uiState = viewModel.uiStateRiwayat
+
+    LaunchedEffect(Unit) {
+        viewModel.getRiwayatRedemption()
+    }
+
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = {
+                    Text(stringResource(R.string.redemption_history))
+                },
+                navigationIcon = {
+                    TextButton(
+                        onClick = {
+                            navController.popBackStack()
+                        }
+                    ) {
+                        Text(stringResource(R.string.back))
+                    }
+                }
+            )
+        }
+    )
+}
