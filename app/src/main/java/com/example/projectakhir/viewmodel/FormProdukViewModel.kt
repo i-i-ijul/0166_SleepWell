@@ -124,4 +124,84 @@ class FormProdukViewModel(
             }
         }
     }
+
+    fun simpanProduk() {
+        val state = _uiState.value
+
+        val nama = state.namaProduk.trim()
+        val deskripsi = state.deskripsi.trim()
+        val kategori = state.kategori.trim()
+        val poin = state.poin.toIntOrNull()
+        val stok = state.stok.toIntOrNull()
+
+        if (nama.isBlank()) {
+            tampilkanError("Nama produk wajib diisi.")
+            return
+        }
+
+        if (deskripsi.isBlank()) {
+            tampilkanError("Deskripsi produk wajib diisi.")
+            return
+        }
+
+        if (kategori.isBlank()) {
+            tampilkanError("Kategori produk wajib diisi.")
+            return
+        }
+
+        if (poin == null || poin < 0) {
+            tampilkanError("Poin harus berupa angka nol atau lebih.")
+            return
+        }
+
+        if (stok == null || stok < 0) {
+            tampilkanError("Stok harus berupa angka nol atau lebih.")
+            return
+        }
+
+        val dataProduk = ProductRequest(
+            product_name = nama,
+            description = deskripsi,
+            category = kategori,
+            points_required = poin,
+            stock = stok
+        )
+
+        viewModelScope.launch {
+            _uiState.value = _uiState.value.copy(
+                isSaving = true,
+                errorMessage = null,
+                isSuccess = false
+            )
+
+            try {
+                val response = if (idProduk == null) {
+                    repositoriDataProduct.postDataProduct(dataProduk)
+                } else {
+                    repositoriDataProduct.editSatuProduct(
+                        idProduk,
+                        dataProduk
+                    )
+                }
+
+                if (response.isSuccessful) {
+                    _uiState.value = _uiState.value.copy(
+                        isSaving = false,
+                        isSuccess = true
+                    )
+                } else {
+                    _uiState.value = _uiState.value.copy(
+                        isSaving = false,
+                        errorMessage = "Gagal menyimpan produk: ${response.code()}"
+                    )
+                }
+            } catch (e: Exception) {
+                _uiState.value = _uiState.value.copy(
+                    isSaving = false,
+                    errorMessage = e.message
+                        ?: "Terjadi kesalahan saat menyimpan produk."
+                )
+            }
+        }
+    }
 }
