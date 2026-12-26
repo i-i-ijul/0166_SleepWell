@@ -65,4 +65,77 @@ class ReportViewModel(
             errorMessage = null
         )
     }
+
+    fun getWeeklyReport() {
+        val startDate = uiStateReport.startDate
+        val endDate = uiStateReport.endDate
+
+        if (startDate.isBlank() || endDate.isBlank()) {
+            uiStateReport = uiStateReport.copy(
+                errorMessage = "Tanggal awal dan akhir wajib dipilih."
+            )
+            return
+        }
+
+        if (startDate > endDate) {
+            uiStateReport = uiStateReport.copy(
+                errorMessage = "Tanggal awal tidak boleh melebihi tanggal akhir."
+            )
+            return
+        }
+
+        if (uiStateReport.isLoading) return
+
+        viewModelScope.launch {
+            uiStateReport = uiStateReport.copy(
+                isLoading = true,
+                errorMessage = null,
+                dataReport = null
+            )
+
+            try {
+                val response = repositoriDataReport.getWeeklyReport(
+                    startDate = startDate,
+                    endDate = endDate
+                )
+
+                if (response.isSuccessful) {
+                    val body = response.body()
+
+                    if (body != null && body.success) {
+                        uiStateReport = uiStateReport.copy(
+                            dataReport = body.data
+                        )
+                    } else {
+                        uiStateReport = uiStateReport.copy(
+                            errorMessage = body?.message
+                                ?: "Data laporan tidak ditemukan."
+                        )
+                    }
+                } else {
+                    uiStateReport = uiStateReport.copy(
+                        errorMessage = response.errorBody()?.string()
+                            ?: "Gagal mengambil laporan tidur."
+                    )
+                }
+            } catch (e: IOException) {
+                uiStateReport = uiStateReport.copy(
+                    errorMessage = "Terjadi kesalahan jaringan."
+                )
+            } catch (e: HttpException) {
+                uiStateReport = uiStateReport.copy(
+                    errorMessage = "Terjadi kesalahan HTTP."
+                )
+            } catch (e: Exception) {
+                uiStateReport = uiStateReport.copy(
+                    errorMessage = e.message
+                        ?: "Terjadi kesalahan saat mengambil laporan."
+                )
+            } finally {
+                uiStateReport = uiStateReport.copy(
+                    isLoading = false
+                )
+            }
+        }
+    }
 }
