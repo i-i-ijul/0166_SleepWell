@@ -17,3 +17,19 @@ data class DetailProdukUiState(
     val errorMessage: String? = null
 )
 
+class DetailProdukViewModel(
+    savedStateHandle: SavedStateHandle,
+    private val repositoriDataProduct: RepositoriDataProduct
+) : ViewModel() {
+
+    private val idProduk: Int =
+        checkNotNull(savedStateHandle[DestinasiDetailProduk.itemIdArg])
+
+    private val _uiState = MutableStateFlow(DetailProdukUiState())
+    val uiState: StateFlow<DetailProdukUiState> = _uiState.asStateFlow()
+
+    init {
+        getDetailProduk()
+    }
+
+
