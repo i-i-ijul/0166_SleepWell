@@ -179,4 +179,10 @@ fun HalamanProduk(
         }
     }
 }
+
+@Composable
+private fun KartuProduk(
+    produk: DataProduct,
+    onClick: () -> Unit
+) {
 }
