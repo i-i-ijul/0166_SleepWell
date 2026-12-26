@@ -63,4 +63,11 @@ class FormProdukViewModel(
             errorMessage = null
         )
     }
+
+    fun onPoinChange(value: String) {
+        _uiState.value = _uiState.value.copy(
+            poin = value,
+            errorMessage = null
+        )
+    }
 }
