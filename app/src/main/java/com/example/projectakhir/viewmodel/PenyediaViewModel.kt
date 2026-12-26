@@ -44,4 +44,10 @@ object PenyediaViewModel {
                     .container.repositoriDataSleep
             )
         }
+        initializer {
+            AdminViewModel(
+                repositoriDataProduct = aplikasiSleepWell()
+                    .container.repositoriDataProduct
+            )
+        }
 }
