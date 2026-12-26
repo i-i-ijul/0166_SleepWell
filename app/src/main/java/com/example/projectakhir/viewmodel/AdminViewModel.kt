@@ -106,4 +106,12 @@ class AdminViewModel(
             }
         }
     }
+
+    // Membersihkan pesan setelah ditampilkan
+    fun resetMessage() {
+        _uiState.value = _uiState.value.copy(
+            errorMessage = null,
+            successMessage = null
+        )
+    }
 }
