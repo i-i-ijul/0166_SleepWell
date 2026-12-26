@@ -50,4 +50,25 @@ fun HalamanRegister(
             text = stringResource(R.string.register_description),
             style = MaterialTheme.typography.headlineSmall
         )
+
+        Spacer(modifier = Modifier.height(32.dp))
+
+        OutlinedTextField(
+            value = nama,
+            onValueChange = { nama = it },
+            label = {
+                Text(stringResource(R.string.name))
+            },
+            placeholder = {
+                Text(stringResource(R.string.input_name))
+            },
+            modifier = Modifier.fillMaxWidth(),
+            keyboardOptions = KeyboardOptions(
+                keyboardType = KeyboardType.Text
+            ),
+            singleLine = true
+        )
+
+        Spacer(modifier = Modifier.height(16.dp))
+
 }
