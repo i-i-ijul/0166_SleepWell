@@ -1,3 +1,4 @@
+
 package com.example.projectakhir.view
 
 import androidx.compose.foundation.layout.Arrangement
@@ -27,6 +28,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import com.example.projectakhir.R
+import com.example.projectakhir.uicontroller.DialogNotifikasi
 
 @Composable
 fun HalamanLogin(
@@ -35,6 +37,12 @@ fun HalamanLogin(
 ) {
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
+    var pesanValidasi by remember { mutableStateOf<String?>(null) }
+
+    // Ambil seluruh pesan validasi dari strings.xml
+    val errorEmailKosong = stringResource(R.string.error_empty_email)
+    val errorEmailTidakValid = stringResource(R.string.error_invalid_email)
+    val errorPasswordKosong = stringResource(R.string.error_empty_password)
 
     Column(
         modifier = Modifier
@@ -90,11 +98,23 @@ fun HalamanLogin(
 
         Button(
             onClick = {
-                onLogin(email, password)
+                pesanValidasi = when {
+                    email.isBlank() -> errorEmailKosong
+
+                    !android.util.Patterns.EMAIL_ADDRESS
+                        .matcher(email.trim())
+                        .matches() -> errorEmailTidakValid
+
+                    password.isBlank() -> errorPasswordKosong
+
+                    else -> null
+                }
+
+                if (pesanValidasi == null) {
+                    onLogin(email.trim(), password)
+                }
             },
-            modifier = Modifier.fillMaxWidth(),
-            enabled = email.isNotBlank() &&
-                    password.isNotBlank()
+            modifier = Modifier.fillMaxWidth()
         ) {
             Text(stringResource(R.string.login_button))
         }
@@ -115,10 +135,18 @@ fun HalamanLogin(
             TextButton(
                 onClick = onRegisterClick
             ) {
-                Text(
-                    text = stringResource(R.string.register_here)
-                )
+                Text(stringResource(R.string.register_here))
             }
         }
+    }
+
+    pesanValidasi?.let { pesan ->
+        DialogNotifikasi(
+            pesan = pesan,
+            berhasil = false,
+            onDismiss = {
+                pesanValidasi = null
+            }
+        )
     }
 }
