@@ -204,4 +204,10 @@ class FormProdukViewModel(
             }
         }
     }
+
+    private fun tampilkanError(pesan: String) {
+        _uiState.value = _uiState.value.copy(
+            errorMessage = pesan
+        )
+    }
 }
