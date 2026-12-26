@@ -72,4 +72,8 @@ class LoginViewModel(
             }
         }
     }
+
+    fun resetLoginState() {
+        _uiState.value = LoginUiState()
+    }
 }
