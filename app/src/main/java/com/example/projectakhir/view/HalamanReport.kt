@@ -335,6 +335,10 @@ fun HalamanLaporan(
 @Composable
 private fun RingkasanLaporan(
     report: DataReport
-)
+) {
+    Column(
+        verticalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+
 }
 }
