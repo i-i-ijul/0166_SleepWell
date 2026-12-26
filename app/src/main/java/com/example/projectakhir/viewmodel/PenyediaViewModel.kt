@@ -100,4 +100,15 @@ object PenyediaViewModel {
                     .container.repositoriDataRedemption
             )
         }
+        initializer {
+            HomeViewModel(
+                tokenManager = aplikasiSleepWell()
+                    .container.tokenManager,
+                repositoriDataUser = aplikasiSleepWell()
+                    .container.repositoriDataUser,
+                repositoriDataSleep = aplikasiSleepWell()
+                    .container.repositoriDataSleep
+            )
+        }
+    }
 }
