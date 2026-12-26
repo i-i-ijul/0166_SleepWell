@@ -73,4 +73,55 @@ fun HalamanLaporan(
     var tampilDatePickerAwal by remember {
         mutableStateOf(false)
     }
+
+    var tampilDatePickerAkhir by remember {
+        mutableStateOf(false)
+    }
+
+    // Tanggal hari ini sebagai batas maksimal pemilihan tanggal.
+    val tanggalHariIni = remember {
+        LocalDate.now()
+    }
+
+    val batasTanggalHariIniMillis = remember(tanggalHariIni) {
+        tanggalHariIni
+            .atStartOfDay(ZoneOffset.UTC)
+            .toInstant()
+            .toEpochMilli()
+    }
+
+    // Aturan tanggal: hanya hari ini dan tanggal sebelumnya yang boleh dipilih.
+    val batasTanggal = remember(batasTanggalHariIniMillis) {
+        object : SelectableDates {
+            override fun isSelectableDate(utcTimeMillis: Long): Boolean {
+                return utcTimeMillis <= batasTanggalHariIniMillis
+            }
+
+            override fun isSelectableYear(year: Int): Boolean {
+                return year <= tanggalHariIni.year
+            }
+        }
+    }
+
+    val datePickerAwal = rememberDatePickerState(
+        initialSelectedDateMillis = tanggalKeMillis(uiState.startDate),
+        yearRange = 1900..tanggalHariIni.year,
+        selectableDates = batasTanggal
+    )
+
+    val datePickerAkhir = rememberDatePickerState(
+        initialSelectedDateMillis = tanggalKeMillis(uiState.endDate),
+        yearRange = 1900..tanggalHariIni.year,
+        selectableDates = batasTanggal
+    )
+
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = {
+                    Text(
+                        text = stringResource(R.string.report_title)
+                    )
+                }
+    )
 }
