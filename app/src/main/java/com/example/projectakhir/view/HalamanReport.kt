@@ -360,5 +360,10 @@ private fun RingkasanLaporan(
                     text = stringResource(R.string.total_sleep_records),
                     style = MaterialTheme.typography.bodyMedium
                 )
+
+                Text(
+                    text = report.total_records.toString(),
+                    style = MaterialTheme.typography.headlineMedium
+                )
 }
 }
