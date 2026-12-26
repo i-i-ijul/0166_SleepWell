@@ -86,5 +86,27 @@ fun HalamanProduk(
                 }
             )
         }
-    )
+    ) { paddingValues ->
+
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(paddingValues)
+                .padding(16.dp)
+        ) {
+
+            OutlinedTextField(
+                value = kataKunci,
+                onValueChange = {
+                    kataKunci = it
+                },
+                modifier = Modifier.fillMaxWidth(),
+                label = {
+                    Text(stringResource(R.string.product_search))
+                },
+                singleLine = true
+            )
+
+            Spacer(modifier = Modifier.height(16.dp))
+
 }
