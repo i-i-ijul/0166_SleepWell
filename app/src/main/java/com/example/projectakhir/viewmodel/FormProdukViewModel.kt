@@ -23,4 +23,23 @@ data class FormProdukUiState(
     val errorMessage: String? = null
 )
 
+class FormProdukViewModel(
+    savedStateHandle: SavedStateHandle,
+    private val repositoriDataProduct: RepositoriDataProduct
+) : ViewModel() {
+
+    private val idProduk: Int? =
+        savedStateHandle[DestinasiFormProduk.itemIdArg]
+
+    val isEditMode: Boolean
+        get() = idProduk != null
+
+    private val _uiState = MutableStateFlow(FormProdukUiState())
+    val uiState: StateFlow<FormProdukUiState> = _uiState.asStateFlow()
+
+    init {
+        if (idProduk != null) {
+            getDetailProduk(idProduk)
+        }
+    }
 }
