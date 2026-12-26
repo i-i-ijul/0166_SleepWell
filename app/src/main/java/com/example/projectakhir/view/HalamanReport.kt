@@ -66,5 +66,11 @@ fun HalamanLaporan(
     viewModel: ReportViewModel = viewModel(
         factory = PenyediaViewModel.Factory
     )
-)
+) {
+    val uiState = viewModel.uiStateReport
+    val context = LocalContext.current
+
+    var tampilDatePickerAwal by remember {
+        mutableStateOf(false)
+    }
 }
