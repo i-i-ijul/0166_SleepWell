@@ -458,3 +458,13 @@ private fun tanggalKeMillis(tanggal: String): Long? {
         null
     }
 }
+
+// Mengubah millis DatePicker menjadi YYYY-MM-DD
+@RequiresApi(Build.VERSION_CODES.O)
+private fun millisKeTanggal(millis: Long): String {
+    return Instant.ofEpochMilli(millis)
+        .atZone(ZoneOffset.UTC)
+        .toLocalDate()
+        .format(DateTimeFormatter.ISO_LOCAL_DATE)
+}
+}
