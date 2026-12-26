@@ -475,4 +475,95 @@ private fun formatDurasi(menit: Int): String {
 
     return "${jam} jam ${sisaMenit} menit"
 }
+
+// Membuat file PDF laporan tidur
+private fun buatPdfLaporan(
+    context: Context,
+    report: DataReport
+): File {
+
+    val folder = context.getExternalFilesDir(
+        Environment.DIRECTORY_DOCUMENTS
+    ) ?: throw IllegalStateException(
+        "Folder penyimpanan tidak tersedia."
+    )
+
+    if (!folder.exists()) {
+        folder.mkdirs()
+    }
+
+    val namaFile = "Laporan_SleepWell_${report.start_date}_${report.end_date}.pdf"
+    val file = File(folder, namaFile)
+
+    val pdfDocument = PdfDocument()
+
+    try {
+        val pageInfo = PdfDocument.PageInfo.Builder(
+            595,
+            842,
+            1
+        ).create()
+
+        val page = pdfDocument.startPage(pageInfo)
+        val canvas = page.canvas
+
+        val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            textSize = 12f
+        }
+
+        var posisiY = 50f
+
+        fun tulis(teks: String, ukuran: Float = 12f) {
+            paint.textSize = ukuran
+            canvas.drawText(teks, 40f, posisiY, paint)
+            posisiY += ukuran + 12f
+        }
+
+        tulis("LAPORAN TIDUR SLEEPWELL", 20f)
+        tulis("Periode: ${report.start_date} - ${report.end_date}")
+        posisiY += 10f
+
+        tulis("RINGKASAN TIDUR", 16f)
+        tulis("Total catatan tidur: ${report.total_records}")
+        tulis(
+            "Total durasi tidur: ${formatDurasi(report.total_duration_minutes)}"
+        )
+        tulis(
+            "Rata-rata durasi: ${formatDurasi(report.average_duration_minutes)}"
+        )
+        tulis("Total poin: ${report.total_points}")
+
+        posisiY += 10f
+        tulis("KATEGORI TIDUR", 16f)
+        tulis("Kurang: ${report.category_summary.kurang}")
+        tulis("Ideal: ${report.category_summary.ideal}")
+        tulis("Berlebih: ${report.category_summary.berlebih}")
+
+        posisiY += 10f
+        tulis("RIWAYAT TIDUR", 16f)
+
+        if (report.sleep_logs.isEmpty()) {
+            tulis("Tidak ada catatan tidur pada periode ini.")
+        } else {
+            report.sleep_logs.forEachIndexed { index, sleep ->
+                tulis("${index + 1}. ${sleep.sleep_date}")
+                tulis("   Tidur: ${sleep.bedtime} | Bangun: ${sleep.wake_time}")
+                tulis("   Durasi: ${formatDurasi(sleep.duration_minutes)}")
+                tulis("   Kategori: ${sleep.sleep_category}")
+                tulis("   Poin: ${sleep.points_earned}")
+                posisiY += 5f
+            }
+        }
+
+        pdfDocument.finishPage(page)
+
+        FileOutputStream(file).use { output ->
+            pdfDocument.writeTo(output)
+        }
+
+        return file
+
+    } finally {
+        pdfDocument.close()
+    }
 }
