@@ -133,5 +133,16 @@ fun HalamanFormProduk(
                         minLines = 3,
                         enabled = !uiState.isSaving
                     )
+
+                    OutlinedTextField(
+                        value = uiState.kategori,
+                        onValueChange = viewModel::onKategoriChange,
+                        modifier = Modifier.fillMaxWidth(),
+                        label = {
+                            Text(stringResource(R.string.product_category))
+                        },
+                        singleLine = true,
+                        enabled = !uiState.isSaving
+                    )
     }
 }
