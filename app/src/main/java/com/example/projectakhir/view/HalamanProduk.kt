@@ -210,4 +210,11 @@ private fun KartuProduk(
 
             Spacer(modifier = Modifier.height(8.dp))
 
+            Text(
+                text = "${produk.category}",
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.primary
+            )
+
+            Spacer(modifier = Modifier.height(8.dp))
 }
