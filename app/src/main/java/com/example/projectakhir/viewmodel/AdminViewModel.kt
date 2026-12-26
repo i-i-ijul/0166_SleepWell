@@ -16,4 +16,17 @@ data class AdminUiState(
     val errorMessage: String? = null,
     val successMessage: String? = null
 )
+
+class AdminViewModel(
+    private val repositoriDataProduct: RepositoriDataProduct
+) : ViewModel() {
+
+    private val _uiState = MutableStateFlow(AdminUiState())
+    val uiState: StateFlow<AdminUiState> = _uiState.asStateFlow()
+
+    init {
+        getDataProduk()
+    }
+
+
 }
