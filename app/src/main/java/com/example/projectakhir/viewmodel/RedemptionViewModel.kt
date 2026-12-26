@@ -154,4 +154,13 @@ class RedemptionViewModel(
             }
         }
     }
+
+    fun resetState() {
+        uiStateRedemption = uiStateRedemption.copy(
+            isLoading = false,
+            isSuccess = false,
+            successMessage = null,
+            errorMessage = null
+        )
+    }
 }
