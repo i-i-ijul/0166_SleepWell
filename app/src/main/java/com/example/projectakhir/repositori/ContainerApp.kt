@@ -25,3 +25,9 @@ interface AppContainer {
     val repositoriDataRedemption: RepositoriDataRedemption
     val repositoriDataReport: RepositoriDataReport
 }
+
+class ContainerSleepWell(
+    context: Context
+) : AppContainer {
+
+}
