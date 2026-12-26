@@ -124,4 +124,13 @@ fun HalamanHome(
                 }
             }
 
+            // RINGKASAN TIDUR
+            Column(
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                Text(
+                    text = stringResource(R.string.sleep_summary),
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.Bold
+                )
 }
