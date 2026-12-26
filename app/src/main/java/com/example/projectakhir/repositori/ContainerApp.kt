@@ -46,4 +46,7 @@ class ContainerSleepWell(
         isLenient = true
     }
 
+    // TOKEN MANAGER
+    override val tokenManager = TokenManager(appContext)
+
 }
