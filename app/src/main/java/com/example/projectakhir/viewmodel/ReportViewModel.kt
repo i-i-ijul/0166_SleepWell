@@ -58,4 +58,11 @@ class ReportViewModel(
             errorMessage = null
         )
     }
+
+    fun updateEndDate(tanggal: String) {
+        uiStateReport = uiStateReport.copy(
+            endDate = tanggal,
+            errorMessage = null
+        )
+    }
 }
