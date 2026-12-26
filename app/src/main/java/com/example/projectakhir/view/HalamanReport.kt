@@ -339,6 +339,11 @@ private fun RingkasanLaporan(
     Column(
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
+        Text(
+            text = stringResource(R.string.report_summary),
+            style = MaterialTheme.typography.titleLarge
+        )
+
 
 }
 }
