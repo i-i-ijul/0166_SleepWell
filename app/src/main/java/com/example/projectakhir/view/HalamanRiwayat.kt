@@ -161,4 +161,10 @@ private fun KartuRiwayatRedemption(
                 text = "Transaksi #${redemption.id_transaksi}",
                 style = MaterialTheme.typography.titleMedium
             )
+
+            Text(
+                text = "ID Produk: ${redemption.id_product}",
+                style = MaterialTheme.typography.bodyMedium
+            )
+    }
 }
