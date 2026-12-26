@@ -175,6 +175,23 @@ fun HalamanLaporan(
                         }
                 )
             }
+
+            // Tanggal selesai
+            Box(
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                OutlinedTextField(
+                    value = uiState.endDate,
+                    onValueChange = {},
+                    readOnly = true,
+                    label = {
+                        Text(stringResource(R.string.end_date))
+                    },
+                    placeholder = {
+                        Text(stringResource(R.string.select_end_date))
+                    },
+                    modifier = Modifier.fillMaxWidth()
+                )
 }
 
 }
