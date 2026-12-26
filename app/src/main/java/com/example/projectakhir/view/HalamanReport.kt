@@ -383,5 +383,11 @@ private fun RingkasanLaporan(
                     text = "${report.average_duration_hours} jam",
                     style = MaterialTheme.typography.titleLarge
                 )
+
+                Text(
+                    text = stringResource(R.string.total_points)
+                )
+
+
 }
 }
