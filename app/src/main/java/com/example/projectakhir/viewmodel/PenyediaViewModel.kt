@@ -76,4 +76,16 @@ object PenyediaViewModel {
                     .container.repositoriDataRedemption
             )
         }
+        initializer {
+            RedemptionViewModel(
+                repositoriDataRedemption = aplikasiSleepWell()
+                    .container.repositoriDataRedemption,
+
+                tokenManager =
+                    aplikasiSleepWell().container.tokenManager,
+
+                repositoriDataUser =
+                    aplikasiSleepWell().container.repositoriDataUser
+            )
+        }
 }
