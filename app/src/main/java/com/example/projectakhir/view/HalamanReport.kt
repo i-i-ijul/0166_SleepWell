@@ -217,6 +217,48 @@ fun HalamanLaporan(
                     modifier = Modifier.padding(16.dp)
                 )
             }
+
+            uiState.errorMessage?.let { pesan ->
+                Text(
+                    text = pesan,
+                    color = MaterialTheme.colorScheme.error,
+                    style = MaterialTheme.typography.bodyMedium
+                )
+            }
+
+            uiState.dataReport?.let { report ->
+
+                RingkasanLaporan(report = report)
+
+                Button(
+                    onClick = {
+                        try {
+                            val file = buatPdfLaporan(
+                                context = context,
+                                report = report
+                            )
+
+                            Toast.makeText(
+                                context,
+                                "PDF berhasil disimpan: ${file.name}",
+                                Toast.LENGTH_LONG
+                            ).show()
+
+                        } catch (e: Exception) {
+                            Toast.makeText(
+                                context,
+                                "Gagal menyimpan PDF: ${e.message}",
+                                Toast.LENGTH_LONG
+                            ).show()
+                        }
+                    },
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text(stringResource(R.string.save_report_pdf))
+                }
+            }
+        }
+    }
 }
 
 }
