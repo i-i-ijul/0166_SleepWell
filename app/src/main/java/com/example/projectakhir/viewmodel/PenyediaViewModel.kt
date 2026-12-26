@@ -94,4 +94,10 @@ object PenyediaViewModel {
                     .container.repositoriDataReport
             )
         }
+        initializer {
+            RiwayatViewModel(
+                repositoriDataRedemption = aplikasiSleepWell()
+                    .container.repositoriDataRedemption
+            )
+        }
 }
