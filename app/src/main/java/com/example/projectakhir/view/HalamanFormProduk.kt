@@ -53,4 +53,17 @@ fun HalamanFormProduk(
             navController.popBackStack()
         }
     }
+
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = {
+                    Text(
+                        text = if (viewModel.isEditMode) {
+                            stringResource(R.string.edit_product)
+                        } else {
+                            stringResource(R.string.add_product)
+                        }
+                    )
+                }
 }
