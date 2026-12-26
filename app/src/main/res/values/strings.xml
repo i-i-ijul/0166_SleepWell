@@ -45,6 +45,11 @@
     <string name="empty_data">Belum ada data</string>
     <string name="error_general">Terjadi kesalahan. Silakan coba lagi.</string>
     <string name="success_general">Berhasil!</string>
+    <string name="notification_success_title">Berhasil</string>
+    <string name="notification_error_title">Gagal</string>
+    <string name="ok">OK</string>
+    <string name="error_confirm_password_empty">Konfirmasi password tidak boleh kosong.</string>
+    <string name="error_email_registered">Email sudah terdaftar. Gunakan email lain.</string>
 
     <!-- ============================= -->
     <!-- AUTHENTICATION -->
