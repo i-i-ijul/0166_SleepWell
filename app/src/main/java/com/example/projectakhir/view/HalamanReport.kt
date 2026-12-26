@@ -394,5 +394,10 @@ private fun RingkasanLaporan(
                 )
             }
         }
+
+        Text(
+            text = stringResource(R.string.sleep_category_summary),
+            style = MaterialTheme.typography.titleMedium
+        )
 }
 }
