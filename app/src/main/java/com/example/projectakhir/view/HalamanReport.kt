@@ -344,6 +344,9 @@ private fun RingkasanLaporan(
             style = MaterialTheme.typography.titleLarge
         )
 
-
+        Text(
+            text = "${report.start_date} - ${report.end_date}",
+            style = MaterialTheme.typography.bodyMedium
+        )
 }
 }
