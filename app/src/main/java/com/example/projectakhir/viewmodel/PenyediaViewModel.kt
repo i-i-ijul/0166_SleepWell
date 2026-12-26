@@ -31,4 +31,10 @@ object PenyediaViewModel {
                     .container.repositoriDataUser
             )
         }
+        initializer {
+            SleepViewModel(
+                repositoriDataSleep = aplikasiSleepWell()
+                    .container.repositoriDataSleep
+            )
+        }
 }
