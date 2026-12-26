@@ -93,4 +93,35 @@ fun HalamanHome(
                     )
                 }
             }
+
+            // TOTAL POIN
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(20.dp),
+                colors = CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.primaryContainer
+                )
+            ) {
+                Column(
+                    modifier = Modifier.padding(20.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Text(
+                        text = stringResource(R.string.total_points),
+                        style = MaterialTheme.typography.titleMedium
+                    )
+
+                    Text(
+                        text = "${uiState.user?.total_poin ?: 0}",
+                        style = MaterialTheme.typography.displayMedium,
+                        fontWeight = FontWeight.Bold
+                    )
+
+                    Text(
+                        text = stringResource(R.string.points_label),
+                        style = MaterialTheme.typography.bodyMedium
+                    )
+                }
+            }
+
 }
