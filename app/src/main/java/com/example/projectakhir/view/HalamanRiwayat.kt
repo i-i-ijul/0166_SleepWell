@@ -146,5 +146,19 @@ fun HalamanRiwayat(
 @Composable
 private fun KartuRiwayatRedemption(
     redemption: DataRedemption
-)
+) {
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        elevation = CardDefaults.cardElevation(
+            defaultElevation = 3.dp
+        )
+    ) {
+        Column(
+            modifier = Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Text(
+                text = "Transaksi #${redemption.id_transaksi}",
+                style = MaterialTheme.typography.titleMedium
+            )
 }
