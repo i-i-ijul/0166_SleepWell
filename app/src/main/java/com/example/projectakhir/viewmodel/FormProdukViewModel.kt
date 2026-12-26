@@ -57,5 +57,10 @@ class FormProdukViewModel(
         )
     }
 
-
+    fun onKategoriChange(value: String) {
+        _uiState.value = _uiState.value.copy(
+            kategori = value,
+            errorMessage = null
+        )
+    }
 }
