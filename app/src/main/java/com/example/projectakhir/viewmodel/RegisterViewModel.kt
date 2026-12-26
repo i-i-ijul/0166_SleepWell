@@ -16,4 +16,12 @@ data class RegisterUiState(
     val hasError: Boolean = false,
     val errorMessage: String? = null
 )
+
+class RegisterViewModel(
+    private val repositoriDataAccount: RepositoriDataUser
+) : ViewModel() {
+
+    private val _uiState = MutableStateFlow(RegisterUiState())
+    val uiState: StateFlow<RegisterUiState> = _uiState.asStateFlow()
+
 }
