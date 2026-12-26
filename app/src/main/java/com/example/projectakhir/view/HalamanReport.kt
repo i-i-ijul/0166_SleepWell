@@ -192,6 +192,31 @@ fun HalamanLaporan(
                     },
                     modifier = Modifier.fillMaxWidth()
                 )
+
+                Box(
+                    modifier = Modifier
+                        .matchParentSize()
+                        .clickable {
+                            tampilDatePickerAkhir = true
+                        }
+                )
+            }
+
+            Button(
+                onClick = {
+                    viewModel.getWeeklyReport()
+                },
+                enabled = !uiState.isLoading,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text(stringResource(R.string.show_report))
+            }
+
+            if (uiState.isLoading) {
+                CircularProgressIndicator(
+                    modifier = Modifier.padding(16.dp)
+                )
+            }
 }
 
 }
