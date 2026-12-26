@@ -30,4 +30,47 @@ class AdminTransaksiViewModel(
     init {
         getDataTransaksi()
     }
+
+    fun getDataTransaksi() {
+        viewModelScope.launch {
+            _uiState.value = _uiState.value.copy(
+                isLoading = true,
+                errorMessage = null
+            )
+
+            try {
+                val response = repositoriDataRedemption.getDataRedemption()
+
+                if (response.isSuccessful) {
+                    val body = response.body()
+
+                    if (body != null && body.success) {
+                        _uiState.value = _uiState.value.copy(
+                            daftarTransaksi = body.data,
+                            isLoading = false,
+                            errorMessage = null
+                        )
+                    } else {
+                        _uiState.value = _uiState.value.copy(
+                            isLoading = false,
+                            errorMessage = body?.message
+                                ?: "Gagal mengambil data transaksi."
+                        )
+                    }
+                } else {
+                    _uiState.value = _uiState.value.copy(
+                        isLoading = false,
+                        errorMessage = "Gagal mengambil transaksi: ${response.code()}"
+                    )
+                }
+            } catch (e: Exception) {
+                _uiState.value = _uiState.value.copy(
+                    isLoading = false,
+                    errorMessage = e.message
+                        ?: "Terjadi kesalahan saat mengambil transaksi."
+                )
+            }
+        }
+    }
+
 }
