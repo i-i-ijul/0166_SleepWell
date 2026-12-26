@@ -1,9 +1,12 @@
+
 package com.example.projectakhir.repositori
 
 import android.content.Context
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import com.example.projectakhir.modeldata.DataUser
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 
@@ -15,6 +18,11 @@ class TokenManager(private val context: Context) {
 
     companion object {
         private val TOKEN_KEY = stringPreferencesKey("jwt_token")
+        private val USER_ID_KEY = intPreferencesKey("user_id")
+        private val USER_NAME_KEY = stringPreferencesKey("user_name")
+        private val USER_EMAIL_KEY = stringPreferencesKey("user_email")
+        private val USER_ROLE_KEY = stringPreferencesKey("user_role")
+        private val USER_POINTS_KEY = intPreferencesKey("user_points")
     }
 
     suspend fun saveToken(token: String) {
@@ -25,15 +33,8 @@ class TokenManager(private val context: Context) {
 
     suspend fun getToken(): String? {
         return context.dataStore.data
-            .map { preferences ->
-                preferences[TOKEN_KEY]
-            }
+            .map { preferences -> preferences[TOKEN_KEY] }
             .first()
     }
 
-    suspend fun clearToken() {
-        context.dataStore.edit { preferences ->
-            preferences.remove(TOKEN_KEY)
-        }
-    }
 }
