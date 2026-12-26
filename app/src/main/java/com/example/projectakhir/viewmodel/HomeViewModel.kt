@@ -20,4 +20,13 @@ data class HomeUiState(
     val errorMessage: String? = null
 )
 
+class HomeViewModel(
+    private val tokenManager: TokenManager,
+    private val repositoriDataUser: RepositoriDataUser,
+    private val repositoriDataSleep: RepositoriDataSleep
+) : ViewModel() {
+
+    private val _uiState = MutableStateFlow(HomeUiState())
+    val uiState: StateFlow<HomeUiState> = _uiState.asStateFlow()
+
 }
