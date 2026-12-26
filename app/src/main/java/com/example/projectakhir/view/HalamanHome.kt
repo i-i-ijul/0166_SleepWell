@@ -274,4 +274,65 @@ fun HalamanHome(
                 }
             }
 
+            // MENU UTAMA
+            Column(
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                Text(
+                    text = stringResource(R.string.main_menu),
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.Bold
+                )
+
+                MenuHome(
+                    icon = {
+                        Icon(
+                            imageVector = Icons.Outlined.NightsStay,
+                            contentDescription = null,
+                            modifier = Modifier.size(32.dp)
+                        )
+                    },
+                    title = stringResource(R.string.entry_sleep),
+                    description = stringResource(R.string.entry_sleep_description),
+                    onClick = {
+                        navController.navigate(DestinasiEntrySleep.route)
+                    }
+                )
+
+                MenuHome(
+                    icon = {
+                        Icon(
+                            imageVector = Icons.Outlined.ShoppingBag,
+                            contentDescription = null,
+                            modifier = Modifier.size(32.dp)
+                        )
+                    },
+                    title = stringResource(R.string.product_catalog),
+                    description = stringResource(R.string.product_catalog_description),
+                    onClick = {
+                        navController.navigate(DestinasiProduk.route)
+                    }
+                )
+
+                MenuHome(
+                    icon = {
+                        Icon(
+                            imageVector = Icons.Outlined.BarChart,
+                            contentDescription = null,
+                            modifier = Modifier.size(32.dp)
+                        )
+                    },
+                    title = stringResource(R.string.weekly_report),
+                    description = stringResource(R.string.weekly_report_description),
+                    onClick = {
+                        navController.navigate(DestinasiReport.route)
+                    }
+                )
+            }
+
+            Spacer(modifier = Modifier.height(8.dp))
+        }
+    }
+}
+
 }
