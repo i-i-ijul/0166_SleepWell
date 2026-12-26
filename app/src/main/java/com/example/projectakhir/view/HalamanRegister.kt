@@ -143,4 +143,22 @@ fun HalamanRegister(
 
         Spacer(modifier = Modifier.height(16.dp))
 
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.Center
+        ) {
+            Text(
+                text = stringResource(R.string.have_account),
+                style = MaterialTheme.typography.bodyMedium
+            )
+
+            Spacer(modifier = Modifier.width(4.dp))
+
+            TextButton(
+                onClick = onLoginClick
+            ) {
+                Text(stringResource(R.string.login_here))
+            }
+        }
+    }
 }
