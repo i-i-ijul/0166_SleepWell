@@ -42,4 +42,11 @@ class FormProdukViewModel(
             getDetailProduk(idProduk)
         }
     }
+
+    fun onNamaProdukChange(value: String) {
+        _uiState.value = _uiState.value.copy(
+            namaProduk = value,
+            errorMessage = null
+        )
+    }
 }
