@@ -405,4 +405,12 @@ private fun formatWaktuTidur(waktu: String): String {
     }
 }
 
+@Composable
+private fun getKategoriTidur(kategori: String): String {
+    return when (kategori.lowercase()) {
+        "kurang", "less" -> stringResource(R.string.category_less)
+        "ideal" -> stringResource(R.string.category_ideal)
+        "berlebih", "excess" -> stringResource(R.string.category_excess)
+        else -> kategori
+    }
 }
