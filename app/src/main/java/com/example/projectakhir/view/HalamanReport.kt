@@ -150,6 +150,31 @@ fun HalamanLaporan(
                 style = MaterialTheme.typography.bodyMedium
             )
 
+            // Tanggal mulai
+            Box(
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                OutlinedTextField(
+                    value = uiState.startDate,
+                    onValueChange = {},
+                    readOnly = true,
+                    label = {
+                        Text(stringResource(R.string.start_date))
+                    },
+                    placeholder = {
+                        Text(stringResource(R.string.select_start_date))
+                    },
+                    modifier = Modifier.fillMaxWidth()
+                )
+
+                Box(
+                    modifier = Modifier
+                        .matchParentSize()
+                        .clickable {
+                            tampilDatePickerAwal = true
+                        }
+                )
+            }
 }
 
 }
