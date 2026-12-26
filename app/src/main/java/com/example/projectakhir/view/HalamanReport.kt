@@ -259,6 +259,41 @@ fun HalamanLaporan(
             }
         }
     }
+
+    // DatePicker tanggal mulai
+    if (tampilDatePickerAwal) {
+        DatePickerDialog(
+            onDismissRequest = {
+                tampilDatePickerAwal = false
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        datePickerAwal.selectedDateMillis?.let { millis ->
+                            viewModel.updateStartDate(
+                                millisKeTanggal(millis)
+                            )
+                        }
+
+                        tampilDatePickerAwal = false
+                    }
+                ) {
+                    Text(stringResource(R.string.confirm))
+                }
+            },
+            dismissButton = {
+                TextButton(
+                    onClick = {
+                        tampilDatePickerAwal = false
+                    }
+                ) {
+                    Text(stringResource(R.string.cancel))
+                }
+            }
+        ) {
+            DatePicker(state = datePickerAwal)
+        }
+    }
 }
 
 }
