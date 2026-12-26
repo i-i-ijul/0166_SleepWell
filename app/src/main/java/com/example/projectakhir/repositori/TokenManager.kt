@@ -37,4 +37,13 @@ class TokenManager(private val context: Context) {
             .first()
     }
 
+    suspend fun saveUser(user: DataUser) {
+        context.dataStore.edit { preferences ->
+            preferences[USER_ID_KEY] = user.id_user
+            preferences[USER_NAME_KEY] = user.nama
+            preferences[USER_EMAIL_KEY] = user.email
+            preferences[USER_ROLE_KEY] = user.role
+            preferences[USER_POINTS_KEY] = user.total_poin
+        }
+    }
 }
