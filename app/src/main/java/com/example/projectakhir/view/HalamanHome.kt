@@ -393,4 +393,16 @@ private fun formatDurasiTidur(minutes: Int): String {
 
     return "${jam} jam ${menit} menit"
 }
+
+@RequiresApi(Build.VERSION_CODES.O)
+private fun formatWaktuTidur(waktu: String): String {
+    return try {
+        Instant.parse(waktu)
+            .atZone(ZoneId.systemDefault())
+            .format(DateTimeFormatter.ofPattern("HH:mm"))
+    } catch (e: Exception) {
+        waktu
+    }
+}
+
 }
