@@ -87,4 +87,8 @@ class RegisterViewModel(
             }
         }
     }
+
+    fun resetRegisterState() {
+        _uiState.value = RegisterUiState()
+    }
 }
