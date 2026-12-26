@@ -109,4 +109,14 @@ fun HalamanProduk(
 
             Spacer(modifier = Modifier.height(16.dp))
 
+            when {
+                uiState.isLoading && uiState.daftarProduk.isEmpty() -> {
+                    Column(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ) {
+                        CircularProgressIndicator()
+                        Spacer(modifier = Modifier.height(8.dp))
+                        Text(stringResource(R.string.loading))
+
 }
