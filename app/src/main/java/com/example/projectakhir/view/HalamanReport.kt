@@ -467,4 +467,12 @@ private fun millisKeTanggal(millis: Long): String {
         .toLocalDate()
         .format(DateTimeFormatter.ISO_LOCAL_DATE)
 }
+
+// Mengubah menit menjadi jam dan menit
+private fun formatDurasi(menit: Int): String {
+    val jam = menit / 60
+    val sisaMenit = menit % 60
+
+    return "${jam} jam ${sisaMenit} menit"
+}
 }
