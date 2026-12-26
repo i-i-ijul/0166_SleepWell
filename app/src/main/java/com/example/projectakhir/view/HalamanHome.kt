@@ -386,4 +386,11 @@ private fun MenuHome(
         }
     }
 }
+
+private fun formatDurasiTidur(minutes: Int): String {
+    val jam = minutes / 60
+    val menit = minutes % 60
+
+    return "${jam} jam ${menit} menit"
+}
 }
