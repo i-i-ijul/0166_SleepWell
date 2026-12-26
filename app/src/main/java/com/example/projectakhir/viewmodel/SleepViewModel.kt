@@ -43,4 +43,37 @@ class SleepViewModel(
         errorMessage = null
     }
 
+    suspend fun addSleep(): Boolean {
+        if (!validasiInput()) return false
+        if (isSaving) return false
+
+        isSaving = true
+        errorMessage = null
+
+        return try {
+            val response = repositoriDataSleep.postDataSleep(
+                uiStateSleep.detailSleep.toSleepRequest()
+            )
+
+            if (response.isSuccessful) {
+                println("Berhasil menambahkan catatan tidur.")
+                true
+            } else {
+                errorMessage = response.errorBody()?.string()
+                    ?: "Gagal menyimpan catatan tidur."
+                false
+            }
+        } catch (e: IOException) {
+            errorMessage = "Terjadi kesalahan jaringan."
+            false
+        } catch (e: HttpException) {
+            errorMessage = "Terjadi kesalahan HTTP."
+            false
+        } catch (e: Exception) {
+            errorMessage = e.message ?: "Terjadi kesalahan."
+            false
+        } finally {
+            isSaving = false
+        }
+    }
 }
