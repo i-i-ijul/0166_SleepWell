@@ -378,5 +378,10 @@ private fun RingkasanLaporan(
                 Text(
                     text = stringResource(R.string.average_sleep_duration)
                 )
+
+                Text(
+                    text = "${report.average_duration_hours} jam",
+                    style = MaterialTheme.typography.titleLarge
+                )
 }
 }
