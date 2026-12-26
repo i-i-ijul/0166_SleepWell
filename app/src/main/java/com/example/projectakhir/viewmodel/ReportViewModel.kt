@@ -29,4 +29,33 @@ data class UIStateReport(
 class ReportViewModel(
     private val repositoriDataReport: RepositoriDataReport
 ) : ViewModel() {
+
+    @RequiresApi(Build.VERSION_CODES.O)
+    private val formatter = DateTimeFormatter.ISO_LOCAL_DATE
+
+    @RequiresApi(Build.VERSION_CODES.O)
+    private val tanggalHariIni = LocalDate.now()
+
+    @RequiresApi(Build.VERSION_CODES.O)
+    private val awalMinggu = tanggalHariIni
+        .with(DayOfWeek.MONDAY)
+
+    @RequiresApi(Build.VERSION_CODES.O)
+    private val akhirMinggu = tanggalHariIni
+        .with(DayOfWeek.SUNDAY)
+
+    var uiStateReport by mutableStateOf(
+        UIStateReport(
+            startDate = awalMinggu.format(formatter),
+            endDate = akhirMinggu.format(formatter)
+        )
+    )
+        private set
+
+    fun updateStartDate(tanggal: String) {
+        uiStateReport = uiStateReport.copy(
+            startDate = tanggal,
+            errorMessage = null
+        )
+    }
 }
