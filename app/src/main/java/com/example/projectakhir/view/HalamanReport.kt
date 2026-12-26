@@ -134,5 +134,22 @@ fun HalamanLaporan(
                 }
             )
         }
-    )
+    ) { paddingValues ->
+
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(paddingValues)
+                .padding(16.dp)
+                .verticalScroll(rememberScrollState()),
+            verticalArrangement = Arrangement.spacedBy(16.dp)
+        ) {
+
+            Text(
+                text = stringResource(R.string.report_description),
+                style = MaterialTheme.typography.bodyMedium
+            )
+
+}
+
 }
