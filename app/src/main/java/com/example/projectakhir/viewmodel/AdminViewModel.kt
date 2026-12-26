@@ -28,5 +28,46 @@ class AdminViewModel(
         getDataProduk()
     }
 
+    // Mengambil seluruh produk
+    fun getDataProduk() {
+        viewModelScope.launch {
+            _uiState.value = _uiState.value.copy(
+                isLoading = true,
+                errorMessage = null
+            )
 
+            try {
+                val response = repositoriDataProduct.getDataProduct()
+
+                if (response.isSuccessful) {
+                    val body = response.body()
+
+                    if (body != null && body.success) {
+                        _uiState.value = _uiState.value.copy(
+                            daftarProduk = body.data,
+                            isLoading = false,
+                            errorMessage = null
+                        )
+                    } else {
+                        _uiState.value = _uiState.value.copy(
+                            isLoading = false,
+                            errorMessage = body?.message
+                                ?: "Gagal mengambil data produk."
+                        )
+                    }
+                } else {
+                    _uiState.value = _uiState.value.copy(
+                        isLoading = false,
+                        errorMessage = "Gagal mengambil produk: ${response.code()}"
+                    )
+                }
+            } catch (e: Exception) {
+                _uiState.value = _uiState.value.copy(
+                    isLoading = false,
+                    errorMessage = e.message
+                        ?: "Terjadi kesalahan saat mengambil produk."
+                )
+            }
+        }
+    }
 }
