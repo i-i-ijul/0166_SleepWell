@@ -331,4 +331,10 @@ fun HalamanLaporan(
     }
 }
 
+
+@Composable
+private fun RingkasanLaporan(
+    report: DataReport
+)
+}
 }
