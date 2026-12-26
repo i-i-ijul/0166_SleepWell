@@ -70,4 +70,40 @@ class AdminViewModel(
             }
         }
     }
+
+    // Menghapus produk
+    fun hapusProduk(idProduct: Int) {
+        viewModelScope.launch {
+            _uiState.value = _uiState.value.copy(
+                isLoading = true,
+                errorMessage = null,
+                successMessage = null
+            )
+
+            try {
+                val response =
+                    repositoriDataProduct.hapusSatuProduct(idProduct)
+
+                if (response.isSuccessful) {
+                    _uiState.value = _uiState.value.copy(
+                        isLoading = false,
+                        successMessage = "Produk berhasil dihapus."
+                    )
+
+                    getDataProduk()
+                } else {
+                    _uiState.value = _uiState.value.copy(
+                        isLoading = false,
+                        errorMessage = "Gagal menghapus produk: ${response.code()}"
+                    )
+                }
+            } catch (e: Exception) {
+                _uiState.value = _uiState.value.copy(
+                    isLoading = false,
+                    errorMessage = e.message
+                        ?: "Terjadi kesalahan saat menghapus produk."
+                )
+            }
+        }
+    }
 }
