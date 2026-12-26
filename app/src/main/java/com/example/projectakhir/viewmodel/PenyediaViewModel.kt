@@ -70,4 +70,10 @@ object PenyediaViewModel {
                     .container.repositoriDataProduct
             )
         }
+        initializer {
+            AdminTransaksiViewModel(
+                repositoriDataRedemption = aplikasiSleepWell()
+                    .container.repositoriDataRedemption
+            )
+        }
 }
