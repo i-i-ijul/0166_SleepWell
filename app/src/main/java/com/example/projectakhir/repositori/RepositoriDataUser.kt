@@ -1,21 +1,23 @@
-
 package com.example.projectakhir.repositori
 
 import com.example.projectakhir.apiservice.UserApiService
-import com.example.projectakhir.modeldata.RegisterRequest
+import com.example.projectakhir.modeldata.DataRegister
 import com.example.projectakhir.modeldata.LoginRequest
 import com.example.projectakhir.modeldata.LoginResponse
+import com.example.projectakhir.modeldata.UserProfileResponse
 import retrofit2.Response
 
 interface RepositoriDataUser {
 
     suspend fun postRegister(
-        dataRegister: RegisterRequest
+        dataRegister: DataRegister
     ): Response<Void>
 
     suspend fun postLogin(
         dataLogin: LoginRequest
     ): Response<LoginResponse>
+
+    suspend fun getMe(): Response<UserProfileResponse>
 }
 
 class JaringanRepositoriDataUser(
@@ -23,7 +25,7 @@ class JaringanRepositoriDataUser(
 ) : RepositoriDataUser {
 
     override suspend fun postRegister(
-        dataRegister: RegisterRequest
+        dataRegister: DataRegister
     ): Response<Void> =
         serviceApiUser.postRegister(dataRegister)
 
@@ -31,4 +33,7 @@ class JaringanRepositoriDataUser(
         dataLogin: LoginRequest
     ): Response<LoginResponse> =
         serviceApiUser.postLogin(dataLogin)
+
+    override suspend fun getMe(): Response<UserProfileResponse> =
+        serviceApiUser.getMe()
 }
