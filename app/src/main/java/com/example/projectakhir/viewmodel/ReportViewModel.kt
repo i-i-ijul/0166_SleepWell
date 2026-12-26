@@ -24,4 +24,9 @@ data class UIStateReport(
     val isLoading: Boolean = false,
     val errorMessage: String? = null
 )
+
+@RequiresApi(Build.VERSION_CODES.O)
+class ReportViewModel(
+    private val repositoriDataReport: RepositoriDataReport
+) : ViewModel() {
 }
