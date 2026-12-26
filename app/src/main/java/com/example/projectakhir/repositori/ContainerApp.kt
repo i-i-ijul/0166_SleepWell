@@ -63,4 +63,17 @@ class ContainerSleepWell(
         .addInterceptor(authInterceptor)
         .addInterceptor(loggingInterceptor)
         .build()
+
+    // RETROFIT USER / AUTH
+    private val retrofitUser: Retrofit by lazy {
+        Retrofit.Builder()
+            .baseUrl(baseUrlUser)
+            .addConverterFactory(
+                json.asConverterFactory(
+                    "application/json".toMediaType()
+                )
+            )
+            .client(okHttpClient)
+            .build()
+    }
 }
