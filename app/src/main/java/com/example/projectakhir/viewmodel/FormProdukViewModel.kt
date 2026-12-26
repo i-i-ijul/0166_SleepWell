@@ -77,4 +77,51 @@ class FormProdukViewModel(
             errorMessage = null
         )
     }
+
+    private fun getDetailProduk(id: Int) {
+        viewModelScope.launch {
+            _uiState.value = _uiState.value.copy(
+                isLoading = true,
+                errorMessage = null
+            )
+
+            try {
+                val response = repositoriDataProduct.getSatuProduct(id)
+
+                if (response.isSuccessful) {
+                    val body = response.body()
+
+                    if (body != null && body.success) {
+                        val produk = body.data
+
+                        _uiState.value = _uiState.value.copy(
+                            namaProduk = produk.product_name,
+                            deskripsi = produk.description,
+                            kategori = produk.category,
+                            poin = produk.points_required.toString(),
+                            stok = produk.stock.toString(),
+                            isLoading = false
+                        )
+                    } else {
+                        _uiState.value = _uiState.value.copy(
+                            isLoading = false,
+                            errorMessage = body?.message
+                                ?: "Gagal mengambil data produk."
+                        )
+                    }
+                } else {
+                    _uiState.value = _uiState.value.copy(
+                        isLoading = false,
+                        errorMessage = "Gagal mengambil produk: ${response.code()}"
+                    )
+                }
+            } catch (e: Exception) {
+                _uiState.value = _uiState.value.copy(
+                    isLoading = false,
+                    errorMessage = e.message
+                        ?: "Terjadi kesalahan saat mengambil produk."
+                )
+            }
+        }
+    }
 }
