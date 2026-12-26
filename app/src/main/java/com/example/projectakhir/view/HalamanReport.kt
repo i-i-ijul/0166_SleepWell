@@ -399,5 +399,18 @@ private fun RingkasanLaporan(
             text = stringResource(R.string.sleep_category_summary),
             style = MaterialTheme.typography.titleMedium
         )
+
+        Card(
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Column(
+                modifier = Modifier.padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Text("Kurang: ${report.category_summary.kurang}")
+                Text("Ideal: ${report.category_summary.ideal}")
+                Text("Berlebih: ${report.category_summary.berlebih}")
+            }
+        }
 }
 }
