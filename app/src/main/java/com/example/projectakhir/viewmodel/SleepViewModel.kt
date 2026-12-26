@@ -35,4 +35,12 @@ class SleepViewModel(
         }
     }
 
+    fun updateUiState(detailSleep: DetailSleep) {
+        uiStateSleep = UIStateSleep(
+            detailSleep = detailSleep,
+            isEntryValid = validasiInput(detailSleep)
+        )
+        errorMessage = null
+    }
+
 }
