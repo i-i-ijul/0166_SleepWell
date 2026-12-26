@@ -33,4 +33,9 @@ fun HalamanRegister(
     onRegister: (String, String, String) -> Unit,
     onLoginClick: () -> Unit
 ) {
+    var nama by remember { mutableStateOf("") }
+    var email by remember { mutableStateOf("") }
+    var password by remember { mutableStateOf("") }
+    var confirmPassword by remember { mutableStateOf("") }
+
 }
