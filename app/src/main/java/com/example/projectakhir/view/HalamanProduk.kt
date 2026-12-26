@@ -51,4 +51,20 @@ fun HalamanProduk(
         factory = PenyediaViewModel.Factory
     )
 ) {
+    val uiState by viewModel.uiState.collectAsState()
+
+    var kataKunci by remember {
+        mutableStateOf("")
+    }
+
+    val daftarProduk = uiState.daftarProduk.filter { produk ->
+        produk.product_name.contains(
+            kataKunci,
+            ignoreCase = true
+        ) || produk.category.contains(
+            kataKunci,
+            ignoreCase = true
+        )
+    }
+
 }
