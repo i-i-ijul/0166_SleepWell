@@ -55,4 +55,7 @@ class ContainerSleepWell(
         redactHeader("Authorization")
     }
 
+    // AUTH INTERCEPTOR
+    private val authInterceptor = AuthInterceptor(tokenManager)
+
 }
