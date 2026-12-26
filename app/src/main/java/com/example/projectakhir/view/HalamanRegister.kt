@@ -126,4 +126,21 @@ fun HalamanRegister(
         )
 
         Spacer(modifier = Modifier.height(24.dp))
+
+        Button(
+            onClick = {
+                onRegister(nama, email, password)
+            },
+            modifier = Modifier.fillMaxWidth(),
+            enabled = nama.isNotBlank() &&
+                    email.isNotBlank() &&
+                    password.isNotBlank() &&
+                    confirmPassword.isNotBlank() &&
+                    password == confirmPassword
+        ) {
+            Text(stringResource(R.string.register_button))
+        }
+
+        Spacer(modifier = Modifier.height(16.dp))
+
 }
