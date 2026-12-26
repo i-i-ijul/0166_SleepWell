@@ -255,4 +255,23 @@ fun HalamanHome(
                                 }
                             }
 
+                            else -> {
+                                Text(
+                                    text = stringResource(R.string.no_sleep_history),
+                                    style = MaterialTheme.typography.bodyMedium
+                                )
+                            }
+                        }
+
+                        uiState.errorMessage?.let { message ->
+                            Text(
+                                text = message,
+                                color = MaterialTheme.colorScheme.error,
+                                style = MaterialTheme.typography.bodySmall
+                            )
+                        }
+                    }
+                }
+            }
+
 }
