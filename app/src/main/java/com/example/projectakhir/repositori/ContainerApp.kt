@@ -58,4 +58,9 @@ class ContainerSleepWell(
     // AUTH INTERCEPTOR
     private val authInterceptor = AuthInterceptor(tokenManager)
 
+    // OKHTTP CLIENT
+    private val okHttpClient = OkHttpClient.Builder()
+        .addInterceptor(authInterceptor)
+        .addInterceptor(loggingInterceptor)
+        .build()
 }
