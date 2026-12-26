@@ -67,4 +67,13 @@ fun HalamanProduk(
         )
     }
 
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = {
+                    Text(
+                        text = stringResource(R.string.product_catalog)
+                    )
+                }
+    )
 }
