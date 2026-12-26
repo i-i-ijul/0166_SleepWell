@@ -91,4 +91,67 @@ class RedemptionViewModel(
             false
         }
     }
+
+    fun tukarkanProduk(idProduct: Int) {
+        if (idProduct <= 0) {
+            uiStateRedemption = uiStateRedemption.copy(
+                errorMessage = "ID produk tidak valid."
+            )
+            return
+        }
+
+        if (uiStateRedemption.isLoading) return
+
+        viewModelScope.launch {
+            uiStateRedemption = uiStateRedemption.copy(
+                isLoading = true,
+                isSuccess = false,
+                successMessage = null,
+                errorMessage = null
+            )
+
+            try {
+                val request = RedemptionRequest(
+                    id_product = idProduct
+                )
+
+                val response = repositoriDataRedemption.postRedemption(request)
+
+                if (response.isSuccessful) {
+                    // Penukaran berhasil. Perbarui saldo poin dari backend.
+                    val profileUpdated = refreshUserProfile()
+
+                    uiStateRedemption = uiStateRedemption.copy(
+                        isLoading = false,
+                        isSuccess = true,
+                        successMessage = if (profileUpdated) {
+                            "Penukaran produk berhasil!"
+                        } else {
+                            "Penukaran berhasil, tetapi saldo poin belum dapat diperbarui."
+                        },
+                        errorMessage = null
+                    )
+                } else {
+                    uiStateRedemption = uiStateRedemption.copy(
+                        isLoading = false,
+                        errorMessage = response.errorBody()?.string()
+                            ?: "Penukaran produk gagal."
+                    )
+                }
+
+            } catch (e: IOException) {
+                uiStateRedemption = uiStateRedemption.copy(
+                    isLoading = false,
+                    errorMessage = "Terjadi kesalahan jaringan."
+                )
+
+            } catch (e: Exception) {
+                uiStateRedemption = uiStateRedemption.copy(
+                    isLoading = false,
+                    errorMessage = e.message
+                        ?: "Terjadi kesalahan saat melakukan penukaran."
+                )
+            }
+        }
+    }
 }
