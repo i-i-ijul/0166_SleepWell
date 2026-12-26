@@ -245,4 +245,14 @@ fun HalamanHome(
                                     )
                                 }
 
+                                if (sleep.is_warning) {
+                                    Text(
+                                        text = stringResource(R.string.sleep_warning),
+                                        color = MaterialTheme.colorScheme.error,
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        fontWeight = FontWeight.SemiBold
+                                    )
+                                }
+                            }
+
 }
