@@ -140,6 +140,30 @@ fun HalamanHome(
                     colors = CardDefaults.cardColors(
                         containerColor = MaterialTheme.colorScheme.surfaceVariant
                     )
-                )
+                ) {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(20.dp),
+                        verticalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+
+                        when {
+                            uiState.isLoading -> {
+                                CircularProgressIndicator(
+                                    modifier = Modifier.align(
+                                        Alignment.CenterHorizontally
+                                    )
+                                )
+                            }
+
+                            uiState.latestSleep != null -> {
+                                val sleep = uiState.latestSleep!!
+
+                                Text(
+                                    text = stringResource(R.string.latest_sleep),
+                                    style = MaterialTheme.typography.titleMedium,
+                                    fontWeight = FontWeight.SemiBold
+                                )
 
 }
