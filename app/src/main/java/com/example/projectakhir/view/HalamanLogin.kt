@@ -44,5 +44,11 @@ fun HalamanLogin(
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
 
+        Text(
+            text = stringResource(R.string.login_description),
+            style = MaterialTheme.typography.headlineSmall
+        )
+
+        Spacer(modifier = Modifier.height(32.dp))
 
 }
