@@ -348,5 +348,17 @@ private fun RingkasanLaporan(
             text = "${report.start_date} - ${report.end_date}",
             style = MaterialTheme.typography.bodyMedium
         )
+
+        Card(
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Column(
+                modifier = Modifier.padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Text(
+                    text = stringResource(R.string.total_sleep_records),
+                    style = MaterialTheme.typography.bodyMedium
+                )
 }
 }
