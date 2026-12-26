@@ -1,4 +1,4 @@
-package com.example.projectakhir.uicontroller.view
+package com.example.projectakhir.view
 
 import android.os.Build
 import androidx.annotation.RequiresApi

@@ -1,6 +1,8 @@
 
-package com.example.projectakhir.uicontroller.view
+package com.example.projectakhir.view
 
+import android.os.Build
+import androidx.annotation.RequiresApi
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -39,6 +41,7 @@ import com.example.projectakhir.modeldata.DataRedemption
 import com.example.projectakhir.viewmodel.AdminTransaksiViewModel
 import com.example.projectakhir.viewmodel.PenyediaViewModel
 
+@RequiresApi(Build.VERSION_CODES.O)
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HalamanAdminTransaksi(

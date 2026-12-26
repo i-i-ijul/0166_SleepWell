@@ -1,5 +1,7 @@
-package com.example.projectakhir.uicontroller.view
+package com.example.projectakhir.view
 
+import android.os.Build
+import androidx.annotation.RequiresApi
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -28,9 +30,11 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import com.example.projectakhir.R
+import com.example.projectakhir.uicontroller.route.DestinasiRedemption
 import com.example.projectakhir.viewmodel.DetailProdukViewModel
 import com.example.projectakhir.viewmodel.PenyediaViewModel
 
+@RequiresApi(Build.VERSION_CODES.O)
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HalamanDetailProduk(
@@ -186,6 +190,19 @@ fun HalamanDetailProduk(
                                     },
                                     style = MaterialTheme.typography.titleMedium
                                 )
+                                Spacer(modifier = Modifier.height(20.dp))
+
+                                Button(
+                                    onClick = {
+                                        navController.navigate(
+                                            "${DestinasiRedemption.route}/${produk.id_product}"
+                                        )
+                                    },
+                                    modifier = Modifier.fillMaxWidth(),
+                                    enabled = produk.stock > 0
+                                ) {
+                                    Text("Tukarkan Produk")
+                                }
                             }
                         }
                     }

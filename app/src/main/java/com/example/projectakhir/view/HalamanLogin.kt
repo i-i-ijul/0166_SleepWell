@@ -1,4 +1,4 @@
-package com.example.projectakhir.uicontroller.view
+package com.example.projectakhir.view
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
