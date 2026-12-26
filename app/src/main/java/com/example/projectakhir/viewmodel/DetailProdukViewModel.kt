@@ -32,4 +32,45 @@ class DetailProdukViewModel(
         getDetailProduk()
     }
 
+    fun getDetailProduk() {
+        viewModelScope.launch {
+            _uiState.value = _uiState.value.copy(
+                isLoading = true,
+                errorMessage = null
+            )
 
+            try {
+                val response = repositoriDataProduct.getSatuProduct(idProduk)
+
+                if (response.isSuccessful) {
+                    val body = response.body()
+
+                    if (body != null && body.success) {
+                        _uiState.value = _uiState.value.copy(
+                            dataProduk = body.data,
+                            isLoading = false,
+                            errorMessage = null
+                        )
+                    } else {
+                        _uiState.value = _uiState.value.copy(
+                            isLoading = false,
+                            errorMessage = body?.message
+                                ?: "Gagal mengambil detail produk."
+                        )
+                    }
+                } else {
+                    _uiState.value = _uiState.value.copy(
+                        isLoading = false,
+                        errorMessage = "Gagal mengambil detail produk: ${response.code()}"
+                    )
+                }
+            } catch (e: Exception) {
+                _uiState.value = _uiState.value.copy(
+                    isLoading = false,
+                    errorMessage = e.message
+                        ?: "Terjadi kesalahan saat mengambil detail produk."
+                )
+            }
+        }
+    }
+}
