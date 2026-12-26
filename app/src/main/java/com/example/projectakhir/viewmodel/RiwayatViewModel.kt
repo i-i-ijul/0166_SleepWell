@@ -17,4 +17,12 @@ data class RiwayatUiState(
     val isLoading: Boolean = false,
     val errorMessage: String? = null
 )
+
+class RiwayatViewModel(
+    private val repositoriDataRedemption: RepositoriDataRedemption
+) : ViewModel() {
+
+    var uiStateRiwayat by mutableStateOf(RiwayatUiState())
+        private set
+
 }
