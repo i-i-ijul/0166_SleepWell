@@ -55,4 +55,5 @@ fun HalamanHome(
         factory = PenyediaViewModel.Factory
     )
 ) {
-}
+    val uiState by viewModel.uiState.collectAsState()
+
