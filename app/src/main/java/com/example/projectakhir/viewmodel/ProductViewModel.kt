@@ -14,4 +14,15 @@ data class ProdukUiState(
     val isLoading: Boolean = false,
     val errorMessage: String? = null
 )
+
+class ProdukViewModel(
+    private val repositoriDataProduct: RepositoriDataProduct
+) : ViewModel() {
+
+    private val _uiState = MutableStateFlow(ProdukUiState())
+    val uiState: StateFlow<ProdukUiState> = _uiState.asStateFlow()
+
+    init {
+        getDataProduk()
+    }
 }
