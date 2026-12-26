@@ -294,6 +294,41 @@ fun HalamanLaporan(
             DatePicker(state = datePickerAwal)
         }
     }
+
+    // DatePicker tanggal selesai
+    if (tampilDatePickerAkhir) {
+        DatePickerDialog(
+            onDismissRequest = {
+                tampilDatePickerAkhir = false
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        datePickerAkhir.selectedDateMillis?.let { millis ->
+                            viewModel.updateEndDate(
+                                millisKeTanggal(millis)
+                            )
+                        }
+
+                        tampilDatePickerAkhir = false
+                    }
+                ) {
+                    Text(stringResource(R.string.confirm))
+                }
+            },
+            dismissButton = {
+                TextButton(
+                    onClick = {
+                        tampilDatePickerAkhir = false
+                    }
+                ) {
+                    Text(stringResource(R.string.cancel))
+                }
+            }
+        ) {
+            DatePicker(state = datePickerAkhir)
+        }
+    }
 }
 
 }
