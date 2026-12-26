@@ -76,4 +76,17 @@ class ContainerSleepWell(
             .client(okHttpClient)
             .build()
     }
+
+    // RETROFIT SLEEPWELL / FITUR
+    private val retrofitSleepWell: Retrofit by lazy {
+        Retrofit.Builder()
+            .baseUrl(baseUrlSleepWell)
+            .addConverterFactory(
+                json.asConverterFactory(
+                    "application/json".toMediaType()
+                )
+            )
+            .client(okHttpClient)
+            .build()
+    }
 }
