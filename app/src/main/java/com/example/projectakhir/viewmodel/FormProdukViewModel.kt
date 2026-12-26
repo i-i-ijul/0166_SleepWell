@@ -49,4 +49,13 @@ class FormProdukViewModel(
             errorMessage = null
         )
     }
+
+    fun onDeskripsiChange(value: String) {
+        _uiState.value = _uiState.value.copy(
+            deskripsi = value,
+            errorMessage = null
+        )
+    }
+
+
 }
