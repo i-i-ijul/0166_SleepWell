@@ -88,4 +88,10 @@ object PenyediaViewModel {
                     aplikasiSleepWell().container.repositoriDataUser
             )
         }
+        initializer {
+            ReportViewModel(
+                repositoriDataReport = aplikasiSleepWell()
+                    .container.repositoriDataReport
+            )
+        }
 }
