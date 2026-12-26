@@ -185,4 +185,19 @@ private fun KartuProduk(
     produk: DataProduct,
     onClick: () -> Unit
 ) {
+    Card(
+        onClick = onClick,
+        modifier = Modifier.fillMaxWidth(),
+        elevation = CardDefaults.cardElevation(
+            defaultElevation = 3.dp
+        )
+    ) {
+        Column(
+            modifier = Modifier.padding(16.dp)
+        ) {
+
+            Text(
+                text = produk.product_name,
+                style = MaterialTheme.typography.titleMedium
+            )
 }
