@@ -375,6 +375,8 @@ private fun RingkasanLaporan(
                     style = MaterialTheme.typography.titleLarge
                 )
 
-
+                Text(
+                    text = stringResource(R.string.average_sleep_duration)
+                )
 }
 }
