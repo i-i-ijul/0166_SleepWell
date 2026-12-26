@@ -142,3 +142,9 @@ fun HalamanRiwayat(
         }
     }
 }
+
+@Composable
+private fun KartuRiwayatRedemption(
+    redemption: DataRedemption
+)
+}
