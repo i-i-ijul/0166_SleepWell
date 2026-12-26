@@ -25,4 +25,61 @@ class RiwayatViewModel(
     var uiStateRiwayat by mutableStateOf(RiwayatUiState())
         private set
 
+    fun getRiwayatRedemption() {
+        if (uiStateRiwayat.isLoading) return
+
+        viewModelScope.launch {
+            uiStateRiwayat = uiStateRiwayat.copy(
+                isLoading = true,
+                errorMessage = null
+            )
+
+            try {
+                val response =
+                    repositoriDataRedemption.getRiwayatRedemption()
+
+                if (response.isSuccessful) {
+                    val body = response.body()
+
+                    if (body != null && body.success) {
+                        uiStateRiwayat = uiStateRiwayat.copy(
+                            daftarRiwayat = body.data,
+                            errorMessage = null
+                        )
+                    } else {
+                        uiStateRiwayat = uiStateRiwayat.copy(
+                            errorMessage = body?.message
+                                ?: "Data riwayat penukaran tidak ditemukan."
+                        )
+                    }
+                } else {
+                    uiStateRiwayat = uiStateRiwayat.copy(
+                        errorMessage = response.errorBody()?.string()
+                            ?: "Gagal mengambil riwayat penukaran."
+                    )
+                }
+
+            } catch (e: IOException) {
+                uiStateRiwayat = uiStateRiwayat.copy(
+                    errorMessage = "Terjadi kesalahan jaringan."
+                )
+
+            } catch (e: HttpException) {
+                uiStateRiwayat = uiStateRiwayat.copy(
+                    errorMessage = "Terjadi kesalahan HTTP."
+                )
+
+            } catch (e: Exception) {
+                uiStateRiwayat = uiStateRiwayat.copy(
+                    errorMessage = e.message
+                        ?: "Terjadi kesalahan saat mengambil riwayat."
+                )
+
+            } finally {
+                uiStateRiwayat = uiStateRiwayat.copy(
+                    isLoading = false
+                )
+            }
+        }
+    }
 }
