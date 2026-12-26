@@ -49,4 +49,10 @@ class ContainerSleepWell(
     // TOKEN MANAGER
     override val tokenManager = TokenManager(appContext)
 
+    // LOGGING INTERCEPTOR
+    private val loggingInterceptor = HttpLoggingInterceptor().apply {
+        level = HttpLoggingInterceptor.Level.BASIC
+        redactHeader("Authorization")
+    }
+
 }
