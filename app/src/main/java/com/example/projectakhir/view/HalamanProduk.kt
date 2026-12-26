@@ -145,4 +145,12 @@ fun HalamanProduk(
                         }
                     }
                 }
+
+                daftarProduk.isEmpty() -> {
+                    Text(
+                        text = stringResource(R.string.empty_data),
+                        modifier = Modifier.padding(8.dp)
+                    )
+                }
+}
 }
