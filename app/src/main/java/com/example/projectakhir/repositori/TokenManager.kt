@@ -46,4 +46,33 @@ class TokenManager(private val context: Context) {
             preferences[USER_POINTS_KEY] = user.total_poin
         }
     }
+
+    suspend fun getUser(): DataUser? {
+        return context.dataStore.data.map { preferences ->
+
+            val id = preferences[USER_ID_KEY]
+            val nama = preferences[USER_NAME_KEY]
+            val email = preferences[USER_EMAIL_KEY]
+            val role = preferences[USER_ROLE_KEY]
+            val points = preferences[USER_POINTS_KEY]
+
+            if (
+                id != null &&
+                nama != null &&
+                email != null &&
+                role != null &&
+                points != null
+            ) {
+                DataUser(
+                    id_user = id,
+                    nama = nama,
+                    email = email,
+                    role = role,
+                    total_poin = points
+                )
+            } else {
+                null
+            }
+        }.first()
+    }
 }
