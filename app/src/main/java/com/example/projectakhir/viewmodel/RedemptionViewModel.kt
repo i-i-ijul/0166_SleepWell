@@ -1,2 +1,26 @@
+
 package com.example.projectakhir.viewmodel
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.example.projectakhir.modeldata.DataUser
+import com.example.projectakhir.modeldata.RedemptionRequest
+import com.example.projectakhir.repositori.RepositoriDataRedemption
+import com.example.projectakhir.repositori.RepositoriDataUser
+import com.example.projectakhir.repositori.TokenManager
+import kotlinx.coroutines.launch
+import java.io.IOException
+
+data class RedemptionUiState(
+    val user: DataUser? = null,
+    val isLoadingUser: Boolean = false,
+    val isLoading: Boolean = false,
+    val isSuccess: Boolean = false,
+    val successMessage: String? = null,
+    val errorMessage: String? = null,
+    val userErrorMessage: String? = null
+)
+}
