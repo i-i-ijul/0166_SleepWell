@@ -58,5 +58,35 @@ Berikut adalah linimasa pengembangan proyek SleepWell yang direkonstruksi berdas
 
 
 📅 Minggu 3 (27 Desember 2026)
-- Seluruh aktivitas pengembangan yang dilakukan pada 27 Desember dipindahkan ke Minggu 3. Cakupan pekerjaan meliputi penyelesaian integrasi jaringan dan penyimpanan data, implementasi ViewModel dan UI state, validasi input, notifikasi keberhasilan/kegagalan, serta penyempurnaan halaman dan navigasi aplikasi.
-- Commit pada tanggal 27 Desember (waktu Indonesia): 6441f9e, 941f9e5, 6eec48c, 2780ff2, cbfeb0e, 0f8c41d, e3c4318, 9fc26b8, b332ec0, 27ad78d, 0b35324, 2e3e390, 496b8d4, a0ba95a, f137c98, 55f34f5, b625bdc, 70a83e7, 3073942, 05c755a, 321abc2, 401a9f7, a8865e8, 0a293ea, 918f2dd, 95e9855, 2e87bcc, 20c702d, b6e0144, 29bf510, e436790, 3b3292b, f14a07c, ef500ad, 06db933, 3480925, 8598558, b59b30d, d737d2d, 0cff739, 0822ca0, bf624dc, d0e0267, fa9da9d, 14d8642, 8388a8d, 2c60c67, 0bc2d29, c627a8d, 9e5cfa9, 2172cf1, a513f26, 58d6971, ad74ce7, 57ce150, c450c97, f1d1df3, 6ff3d67, d3f8f26, 44ea553, ceb26ce, 9d98d62, 9077308, 325f460, c7ba69f, 793a851, 726ca12, 222138f, 6bd14e8, b619669, 1dcdc27, d36b67c, 3f7b533, eb0771a, 230bfc3, 015054a, c33900d, a807384, efae99a, 8d29eba, 794005f, f572227, f154163, cd2fc91, addc787.
+- Penyesuaian struktur package dan konfigurasi aplikasi:
+  - (addc787): Memperbaiki seluruh package yang sebelumnya belum sesuai.
+  - (0a293ea, a8865e8): Setup interface AppContainer dan class ContainerSleepWell untuk menyediakan dependency repository dan TokenManager.
+  - (401a9f7, 321abc2, 05c755a): Setup base URL, konfigurasi JSON, serta implementasi TokenManager pada container.
+  - (3073942, b625bdc, 70a83e7): Setup logging interceptor, OkHttpClient, dan AuthInterceptor untuk memantau komunikasi HTTP serta menyertakan JWT.
+  - (55f34f5, f137c98): Setup Retrofit untuk autentikasi dan layanan utama SleepWell.
+  - (a0ba95a): Menghubungkan seluruh repository ke dalam container aplikasi.
+  - (496b8d4, 793a851, 95e9855): Setup class Application, deklarasi fungsi aplikasiSleepWell, dan pemanggilan SleepWellApp sebagai titik awal aplikasi.
+- Implementasi arsitektur MVVM dan pengelolaan UI state:
+  - (6bd14e8, 222138f, 726ca12, e3c4318): Membuat LoginUiState, LoginViewModel, proses login, dan fungsi resetLoginState.
+  - (bf624dc, 0822ca0, 0cff739, d737d2d): Membuat RegisterUiState, RegisterViewModel, proses register, dan fungsi resetRegisterState.
+  - (d36b67c, 1dcdc27, b619669): Membuat HomeUiState, HomeViewModel, dan proses loadHome untuk menampilkan informasi pengguna.
+  - (f572227, 794005f, 8d29eba, efae99a, a807384, c33900d, 015054a, 230bfc3, eb0771a, 3f7b533): Membuat FormProdukUiState dan FormProdukViewModel, mengelola perubahan input produk, penyimpanan produk, serta penanganan error.
+  - (2172cf1, 9e5cfa9, c627a8d): Membuat ProdukUiState dan ProdukViewModel untuk mengambil data produk.
+  - (0bc2d29, 2c60c67, 8388a8d, 14d8642, fa9da9d, d0e0267): Membuat RedemptionUiState dan RedemptionViewModel, memuat profil pengguna, menjalankan penukaran produk, serta memperbarui profil.
+  - (b59b30d, 8598558, 3480925, 06db933, ef500ad): Membuat UIStateReport dan ReportViewModel untuk mengatur rentang tanggal serta mengambil laporan mingguan.
+  - (f14a07c, 3b3292b, e436790): Membuat RiwayatUiState dan RiwayatViewModel untuk mengambil riwayat redemption.
+  - (29bf510, b6e0144, 20c702d, 2e87bcc): Membuat SleepViewModel, validasi input tidur, pembaruan UI state, dan operasi penyimpanan catatan tidur.
+  - (cd2fc91, f154163): Menambahkan DetailSleepUiState dan fungsi getSatuSleep untuk mengambil detail catatan tidur.
+- Setup dependency dan penyedia ViewModel:
+  - (c7ba69f): Setup object PenyediaViewModel sebagai penyedia dependency ViewModel.
+  - (325f460, 9077308, 9d98d62, ceb26ce, 44ea553, d3f8f26, 6ff3d67, f1d1df3, c450c97, 57ce150, ad74ce7, 58d6971, a513f26): Menambahkan initializer untuk LoginViewModel, RegisterViewModel, SleepViewModel, DetailSleepViewModel, AdminViewModel, ProdukViewModel, DetailProdukViewModel, FormProdukViewModel, AdminTransaksiViewModel, RedemptionViewModel, ReportViewModel, RiwayatViewModel, dan HomeViewModel.
+- Integrasi data pengguna dan autentikasi:
+  - (2e3e390): Menambahkan fungsi getMe untuk mengambil data pengguna dari endpoint autentikasi.
+  - (0b35324, 27ad78d, b332ec0): Menambahkan object user serta fungsi saveuser dan getuser untuk menyimpan dan mengambil data pengguna.
+  - (9fc26b8): Menambahkan itemIdArg untuk mengambil produk berdasarkan ID.
+- Validasi, notifikasi, dan penyempurnaan:
+  - (918f2dd): Membuat DialogNotifikasi untuk menampilkan popup keberhasilan dan kegagalan operasi.
+  - (0f8c41d, cbfeb0e): Menambahkan validasi input saat submit dan pesan validasi.
+  - (2780ff2, 6eec48c): Menambahkan resource string tambahan dan memperbaiki beberapa kesalahan kecil.
+- Dokumentasi dan pembaruan progress:
+  - (941f9e5, 6441f9e): Memperbarui dokumentasi Weekly Progress, termasuk pembagian tanggal dan rincian aktivitas pengembangan.
