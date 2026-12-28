@@ -1,6 +1,6 @@
 Progress Mingguan (Weekly Progress)
 
-Berikut adalah linimasa pengembangan proyek SleepWell yang direkonstruksi berdasarkan tanggal dan riwayat Git commit pada branch master. Pembagian minggu menggunakan kalender penuh (Senin–Minggu).
+Berikut adalah linimasa pengembangan proyek SleepWell yang direkonstruksi berdasarkan tanggal dan riwayat Git commit pada branch master.
 
 📅 Minggu 1 (19 Desember 2026 - 20 Desember 2026)
 - Setup Package ApiService (kode hash commitnya ketimpa di repo sebelumnya yang udah rusak): Method CRUD/Post, Get, Put, Delete untuk setiap modeldata.
