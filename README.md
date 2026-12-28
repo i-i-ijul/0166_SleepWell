@@ -20,7 +20,7 @@ Berikut adalah linimasa pengembangan proyek SleepWell yang direkonstruksi berdas
 - Setup TokenManager:
   - (e82e143): Menambahkan class TokenManager untuk menyimpan jwt_token secara otomatis.
 
-📅 Minggu 2 (25 Desember 2026 - 27 Desember 2026)
+📅 Minggu 2 (25 Desember 2026 - 26 Desember 2026)
 - Setup navigasi dan struktur aplikasi:
   - (30d9814, 6e1a712, 826203a, 72054a6, 4133dbb): Membuat SleepWellApp, HostNavigasi, NavHost, serta menetapkan halaman login sebagai halaman awal.
   - (b8fc937, 1a55266, 0c461ee, 9f95ab1, 55b8f0b, 3b6933a, 6a656b2, c8476d5, 1f488b7, e6cce1c, 41acc5d, 7753ebe, 8442ac6, 331c58f, 55687bd, 4bbabde, 4bb4023, 68cdd5a): Menambahkan destinasi dan rute untuk halaman autentikasi, home user/admin, pencatatan dan detail tidur, laporan, katalog dan detail produk, redemption, riwayat, transaksi admin, serta form produk.
@@ -55,3 +55,8 @@ Berikut adalah linimasa pengembangan proyek SleepWell yang direkonstruksi berdas
   - (0f8c41d, cbfeb0e, 2780ff2, 6eec48c): Menambahkan validasi input saat submit, pesan validasi, kebutuhan string tambahan, dan perbaikan error kecil.
   - (84d3e99, 15b526f, 61ef972, 9fb7c60, 72847d7, 292ad85, b09216b, f0d4f5b, 7452ecf, c5bbecf): Menambahkan resource string untuk navigasi, autentikasi, dashboard, sleep tracking, katalog produk, redemption, laporan mingguan, validasi, dan pesan network/API.
   - (57e9676, a8b966e, b830a0d, 9bd9395, d39c256, 987b22d, 6a59103, 920cac8, 7a0f92b, a5cf16b): Menambahkan top app bar dan formatter tanggal/waktu dengan locale Indonesia serta penyesuaian waktu lokal.
+
+
+📅 Minggu 3 (27 Desember 2026)
+- Seluruh aktivitas pengembangan yang dilakukan pada 27 Desember dipindahkan ke Minggu 3. Cakupan pekerjaan meliputi penyelesaian integrasi jaringan dan penyimpanan data, implementasi ViewModel dan UI state, validasi input, notifikasi keberhasilan/kegagalan, serta penyempurnaan halaman dan navigasi aplikasi.
+- Commit pada tanggal 27 Desember (waktu Indonesia): 6441f9e, 941f9e5, 6eec48c, 2780ff2, cbfeb0e, 0f8c41d, e3c4318, 9fc26b8, b332ec0, 27ad78d, 0b35324, 2e3e390, 496b8d4, a0ba95a, f137c98, 55f34f5, b625bdc, 70a83e7, 3073942, 05c755a, 321abc2, 401a9f7, a8865e8, 0a293ea, 918f2dd, 95e9855, 2e87bcc, 20c702d, b6e0144, 29bf510, e436790, 3b3292b, f14a07c, ef500ad, 06db933, 3480925, 8598558, b59b30d, d737d2d, 0cff739, 0822ca0, bf624dc, d0e0267, fa9da9d, 14d8642, 8388a8d, 2c60c67, 0bc2d29, c627a8d, 9e5cfa9, 2172cf1, a513f26, 58d6971, ad74ce7, 57ce150, c450c97, f1d1df3, 6ff3d67, d3f8f26, 44ea553, ceb26ce, 9d98d62, 9077308, 325f460, c7ba69f, 793a851, 726ca12, 222138f, 6bd14e8, b619669, 1dcdc27, d36b67c, 3f7b533, eb0771a, 230bfc3, 015054a, c33900d, a807384, efae99a, 8d29eba, 794005f, f572227, f154163, cd2fc91, addc787.
