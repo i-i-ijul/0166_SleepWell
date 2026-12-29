@@ -15,10 +15,10 @@ class AuthInterceptor(
         val request = chain.request()
         val path = request.url.encodedPath
 
-        // Login dan register merupakan endpoint publik.
         val isPublicEndpoint =
             path.endsWith("/login") ||
-                    path.endsWith("/register")
+                    path.endsWith("/register") ||
+                    path.endsWith("/refresh")
 
         val requestBuilder = request.newBuilder()
 

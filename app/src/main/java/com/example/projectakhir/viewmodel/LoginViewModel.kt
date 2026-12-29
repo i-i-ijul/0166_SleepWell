@@ -43,7 +43,10 @@ class LoginViewModel(
                     val loginResponse = response.body()
 
                     if (loginResponse != null) {
-                        tokenManager.saveToken(loginResponse.token)
+                        tokenManager.saveTokens(
+                            token = loginResponse.token,
+                            refreshToken = loginResponse.refreshToken
+                        )
                         tokenManager.saveUser(loginResponse.user)
 
                         _uiState.value = LoginUiState(

@@ -1,8 +1,8 @@
-
 package com.example.projectakhir.repositori
 
 import android.app.Application
 import android.content.Context
+import com.example.projectakhir.apiservice.AuthAuthenticator
 import com.example.projectakhir.apiservice.AuthInterceptor
 import com.example.projectakhir.apiservice.UserApiService
 import com.example.projectakhir.apiservice.SleepApiService
@@ -58,10 +58,40 @@ class ContainerSleepWell(
     // AUTH INTERCEPTOR
     private val authInterceptor = AuthInterceptor(tokenManager)
 
-    // OKHTTP CLIENT
+    // CLIENT KHUSUS REFRESH
+    private val refreshOkHttpClient = OkHttpClient.Builder()
+        .addInterceptor(loggingInterceptor)
+        .build()
+
+    // RETROFIT KHUSUS REFRESH
+    private val refreshRetrofit: Retrofit by lazy {
+        Retrofit.Builder()
+            .baseUrl(baseUrlUser)
+            .addConverterFactory(
+                json.asConverterFactory(
+                    "application/json".toMediaType()
+                )
+            )
+            .client(refreshOkHttpClient)
+            .build()
+    }
+
+    // API KHUSUS REFRESH
+    private val refreshApi: UserApiService by lazy {
+        refreshRetrofit.create(UserApiService::class.java)
+    }
+
+    // AUTHENTICATOR
+    private val authAuthenticator = AuthAuthenticator(
+        tokenManager = tokenManager,
+        refreshApi = refreshApi
+    )
+
+    // OKHTTP CLIENT UTAMA
     private val okHttpClient = OkHttpClient.Builder()
         .addInterceptor(authInterceptor)
         .addInterceptor(loggingInterceptor)
+        .authenticator(authAuthenticator)
         .build()
 
     // RETROFIT USER / AUTH

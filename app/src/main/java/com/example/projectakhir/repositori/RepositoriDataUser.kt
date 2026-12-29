@@ -4,6 +4,8 @@ import com.example.projectakhir.apiservice.UserApiService
 import com.example.projectakhir.modeldata.DataRegister
 import com.example.projectakhir.modeldata.LoginRequest
 import com.example.projectakhir.modeldata.LoginResponse
+import com.example.projectakhir.modeldata.RefreshTokenRequest
+import com.example.projectakhir.modeldata.RefreshTokenResponse
 import com.example.projectakhir.modeldata.UserProfileResponse
 import retrofit2.Response
 
@@ -16,6 +18,10 @@ interface RepositoriDataUser {
     suspend fun postLogin(
         dataLogin: LoginRequest
     ): Response<LoginResponse>
+
+    suspend fun postRefreshToken(
+        request: RefreshTokenRequest
+    ): Response<RefreshTokenResponse>
 
     suspend fun getMe(): Response<UserProfileResponse>
 }
@@ -33,6 +39,11 @@ class JaringanRepositoriDataUser(
         dataLogin: LoginRequest
     ): Response<LoginResponse> =
         serviceApiUser.postLogin(dataLogin)
+
+    override suspend fun postRefreshToken(
+        request: RefreshTokenRequest
+    ): Response<RefreshTokenResponse> =
+        serviceApiUser.postRefreshToken(request)
 
     override suspend fun getMe(): Response<UserProfileResponse> =
         serviceApiUser.getMe()

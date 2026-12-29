@@ -23,6 +23,7 @@ class TokenManager(private val context: Context) {
         private val USER_EMAIL_KEY = stringPreferencesKey("user_email")
         private val USER_ROLE_KEY = stringPreferencesKey("user_role")
         private val USER_POINTS_KEY = intPreferencesKey("user_points")
+        private val REFRESH_TOKEN_KEY = stringPreferencesKey("refresh_token")
     }
 
     suspend fun saveToken(token: String) {
@@ -37,6 +38,35 @@ class TokenManager(private val context: Context) {
             .first()
     }
 
+    suspend fun saveRefreshToken(refreshToken: String) {
+        context.dataStore.edit { preferences ->
+            preferences[REFRESH_TOKEN_KEY] = refreshToken
+        }
+    }
+
+    suspend fun getRefreshToken(): String? {
+        return context.dataStore.data
+            .map { preferences ->
+                preferences[REFRESH_TOKEN_KEY]
+            }
+            .first()
+    }
+
+    suspend fun saveTokens(
+        token: String,
+        refreshToken: String
+    ) {
+        context.dataStore.edit { preferences ->
+            preferences[TOKEN_KEY] = token
+            preferences[REFRESH_TOKEN_KEY] = refreshToken
+        }
+    }
+    suspend fun clearToken() {
+        context.dataStore.edit { preferences ->
+            preferences.remove(TOKEN_KEY)
+            preferences.remove(REFRESH_TOKEN_KEY)
+        }
+    }
     suspend fun saveUser(user: DataUser) {
         context.dataStore.edit { preferences ->
             preferences[USER_ID_KEY] = user.id_user
