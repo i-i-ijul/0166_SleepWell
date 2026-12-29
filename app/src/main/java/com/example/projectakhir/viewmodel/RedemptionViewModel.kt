@@ -57,11 +57,13 @@ class RedemptionViewModel(
             val response = repositoriDataUser.getMe()
             val body = response.body()
 
-            if (response.isSuccessful && body != null && body.success) {
-                tokenManager.saveUser(body.data)
+            if (response.isSuccessful && body != null) {
+                val user = body.user
+
+                tokenManager.saveUser(user)
 
                 uiStateRedemption = uiStateRedemption.copy(
-                    user = body.data,
+                    user = user,
                     isLoadingUser = false,
                     userErrorMessage = null
                 )
@@ -85,7 +87,8 @@ class RedemptionViewModel(
         } catch (e: Exception) {
             uiStateRedemption = uiStateRedemption.copy(
                 isLoadingUser = false,
-                userErrorMessage = "Terjadi kesalahan saat mengambil data pengguna."
+                userErrorMessage = e.message
+                    ?: "Terjadi kesalahan saat mengambil data pengguna."
             )
 
             false

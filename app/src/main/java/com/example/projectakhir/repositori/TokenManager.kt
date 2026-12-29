@@ -65,8 +65,15 @@ class TokenManager(private val context: Context) {
         context.dataStore.edit { preferences ->
             preferences.remove(TOKEN_KEY)
             preferences.remove(REFRESH_TOKEN_KEY)
+
+            preferences.remove(USER_ID_KEY)
+            preferences.remove(USER_NAME_KEY)
+            preferences.remove(USER_EMAIL_KEY)
+            preferences.remove(USER_ROLE_KEY)
+            preferences.remove(USER_POINTS_KEY)
         }
     }
+
     suspend fun saveUser(user: DataUser) {
         context.dataStore.edit { preferences ->
             preferences[USER_ID_KEY] = user.id_user

@@ -23,6 +23,8 @@ interface RepositoriDataUser {
         request: RefreshTokenRequest
     ): Response<RefreshTokenResponse>
 
+    suspend fun postLogout(): Response<Void>
+
     suspend fun getMe(): Response<UserProfileResponse>
 }
 
@@ -44,6 +46,9 @@ class JaringanRepositoriDataUser(
         request: RefreshTokenRequest
     ): Response<RefreshTokenResponse> =
         serviceApiUser.postRefreshToken(request)
+
+    override suspend fun postLogout(): Response<Void> =
+        serviceApiUser.postLogout()
 
     override suspend fun getMe(): Response<UserProfileResponse> =
         serviceApiUser.getMe()

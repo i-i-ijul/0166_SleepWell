@@ -1,6 +1,7 @@
 package com.example.projectakhir.view
 
 import android.os.Build
+import android.widget.Toast
 import androidx.annotation.RequiresApi
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -18,6 +19,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.BarChart
 import androidx.compose.material.icons.outlined.NightsStay
 import androidx.compose.material.icons.outlined.ShoppingBag
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -26,12 +28,17 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -39,9 +46,12 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import com.example.projectakhir.R
 import com.example.projectakhir.uicontroller.route.DestinasiEntrySleep
+import com.example.projectakhir.uicontroller.route.DestinasiHomeUser
+import com.example.projectakhir.uicontroller.route.DestinasiLogin
 import com.example.projectakhir.uicontroller.route.DestinasiProduk
 import com.example.projectakhir.uicontroller.route.DestinasiReport
 import com.example.projectakhir.viewmodel.HomeViewModel
+import com.example.projectakhir.viewmodel.LogoutViewModel
 import com.example.projectakhir.viewmodel.PenyediaViewModel
 import java.time.Instant
 import java.time.ZoneId
@@ -53,12 +63,45 @@ fun HalamanHome(
     navController: NavHostController,
     viewModel: HomeViewModel = viewModel(
         factory = PenyediaViewModel.Factory
+    ),
+    logoutViewModel: LogoutViewModel = viewModel(
+        factory = PenyediaViewModel.Factory
     )
 ) {
     val uiState by viewModel.uiState.collectAsState()
+    val logoutUiState by logoutViewModel.uiState.collectAsState()
+
+    val context = LocalContext.current
+
+    var showLogoutDialog by remember {
+        mutableStateOf(false)
+    }
 
     LaunchedEffect(Unit) {
         viewModel.loadHome()
+    }
+
+    // NAVIGASI SETELAH LOGOUT
+    LaunchedEffect(logoutUiState.isLogoutSuccess) {
+        if (logoutUiState.isLogoutSuccess) {
+
+            logoutUiState.warningMessage?.let { message ->
+                Toast.makeText(
+                    context,
+                    message,
+                    Toast.LENGTH_LONG
+                ).show()
+            }
+
+            logoutViewModel.resetLogoutState()
+
+            navController.navigate(DestinasiLogin.route) {
+                popUpTo(DestinasiHomeUser.route) {
+                    inclusive = true
+                }
+                launchSingleTop = true
+            }
+        }
     }
 
     Scaffold { innerPadding ->
@@ -72,7 +115,7 @@ fun HalamanHome(
             verticalArrangement = Arrangement.spacedBy(20.dp)
         ) {
 
-            // HEADER
+            // HEADER BERANDA
             Column(
                 verticalArrangement = Arrangement.spacedBy(4.dp)
             ) {
@@ -90,36 +133,6 @@ fun HalamanHome(
                         ),
                         style = MaterialTheme.typography.bodyLarge,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
-            }
-
-            // TOTAL POIN
-            Card(
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(20.dp),
-                colors = CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.primaryContainer
-                )
-            ) {
-                Column(
-                    modifier = Modifier.padding(20.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    Text(
-                        text = stringResource(R.string.total_points),
-                        style = MaterialTheme.typography.titleMedium
-                    )
-
-                    Text(
-                        text = "${uiState.user?.total_poin ?: 0}",
-                        style = MaterialTheme.typography.displayMedium,
-                        fontWeight = FontWeight.Bold
-                    )
-
-                    Text(
-                        text = stringResource(R.string.points_label),
-                        style = MaterialTheme.typography.bodyMedium
                     )
                 }
             }
@@ -188,7 +201,7 @@ fun HalamanHome(
                                     style = MaterialTheme.typography.bodyMedium
                                 )
 
-                                // WAKTU TIDUR DAN WAKTU BANGUN
+                                // WAKTU TIDUR DAN BANGUN
                                 Row(
                                     modifier = Modifier.fillMaxWidth(),
                                     horizontalArrangement = Arrangement.spacedBy(12.dp)
@@ -274,6 +287,36 @@ fun HalamanHome(
                 }
             }
 
+            // TOTAL POIN
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(20.dp),
+                colors = CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.primaryContainer
+                )
+            ) {
+                Column(
+                    modifier = Modifier.padding(20.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Text(
+                        text = stringResource(R.string.total_points),
+                        style = MaterialTheme.typography.titleMedium
+                    )
+
+                    Text(
+                        text = "${uiState.user?.total_poin ?: 0}",
+                        style = MaterialTheme.typography.displayMedium,
+                        fontWeight = FontWeight.Bold
+                    )
+
+                    Text(
+                        text = stringResource(R.string.points_label),
+                        style = MaterialTheme.typography.bodyMedium
+                    )
+                }
+            }
+
             // MENU UTAMA
             Column(
                 verticalArrangement = Arrangement.spacedBy(12.dp)
@@ -330,8 +373,69 @@ fun HalamanHome(
                 )
             }
 
+            // LOGOUT
+            OutlinedButton(
+                onClick = {
+                    showLogoutDialog = true
+                },
+                modifier = Modifier.fillMaxWidth(),
+                enabled = !logoutUiState.isLoading
+            ) {
+                if (logoutUiState.isLoading) {
+                    CircularProgressIndicator(
+                        modifier = Modifier.size(18.dp),
+                        strokeWidth = 2.dp
+                    )
+
+                    Text(
+                        text = "Memproses logout...",
+                        modifier = Modifier.padding(start = 8.dp)
+                    )
+                } else {
+                    Text("Logout")
+                }
+            }
+
             Spacer(modifier = Modifier.height(8.dp))
         }
+    }
+
+    // DIALOG KONFIRMASI LOGOUT
+    if (showLogoutDialog) {
+        AlertDialog(
+            onDismissRequest = {
+                if (!logoutUiState.isLoading) {
+                    showLogoutDialog = false
+                }
+            },
+            title = {
+                Text("Konfirmasi Logout")
+            },
+            text = {
+                Text("Apakah kamu yakin ingin keluar dari akun SleepWell?")
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        showLogoutDialog = false
+                        logoutViewModel.logout()
+                    },
+                    enabled = !logoutUiState.isLoading
+                ) {
+                    Text("Logout")
+                }
+            },
+            dismissButton = {
+                TextButton(
+                    onClick = {
+                        showLogoutDialog = false
+                    },
+                    enabled = !logoutUiState.isLoading
+                ) {
+                    Text("Batal")
+                }
+            }
+        )
     }
 }
 

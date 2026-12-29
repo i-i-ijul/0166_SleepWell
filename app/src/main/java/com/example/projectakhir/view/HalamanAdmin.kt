@@ -1,6 +1,8 @@
+
 package com.example.projectakhir.view
 
 import android.os.Build
+import android.widget.Toast
 import androidx.annotation.RequiresApi
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -45,7 +47,10 @@ import com.example.projectakhir.R
 import com.example.projectakhir.modeldata.DataProduct
 import com.example.projectakhir.uicontroller.route.DestinasiAdminTransaksi
 import com.example.projectakhir.uicontroller.route.DestinasiFormProduk
+import com.example.projectakhir.uicontroller.route.DestinasiHomeAdmin
+import com.example.projectakhir.uicontroller.route.DestinasiLogin
 import com.example.projectakhir.viewmodel.AdminViewModel
+import com.example.projectakhir.viewmodel.LogoutViewModel
 import com.example.projectakhir.viewmodel.PenyediaViewModel
 
 @RequiresApi(Build.VERSION_CODES.O)
@@ -53,9 +58,15 @@ import com.example.projectakhir.viewmodel.PenyediaViewModel
 @Composable
 fun HalamanAdmin(
     navController: NavHostController,
-    viewModel: AdminViewModel = viewModel(factory = PenyediaViewModel.Factory)
+    viewModel: AdminViewModel = viewModel(
+        factory = PenyediaViewModel.Factory
+    ),
+    logoutViewModel: LogoutViewModel = viewModel(
+        factory = PenyediaViewModel.Factory
+    )
 ) {
     val uiState by viewModel.uiState.collectAsState()
+    val logoutUiState by logoutViewModel.uiState.collectAsState()
 
     var kataKunci by rememberSaveable {
         mutableStateOf("")
@@ -65,16 +76,44 @@ fun HalamanAdmin(
         mutableStateOf<DataProduct?>(null)
     }
 
+    var tampilkanDialogLogout by remember {
+        mutableStateOf(false)
+    }
+
     val snackbarHostState = remember {
         SnackbarHostState()
     }
 
+    // Menampilkan pesan produk.
     LaunchedEffect(uiState.errorMessage, uiState.successMessage) {
         val pesan = uiState.errorMessage ?: uiState.successMessage
 
         if (pesan != null) {
             snackbarHostState.showSnackbar(pesan)
             viewModel.resetMessage()
+        }
+    }
+
+    // Menangani hasil logout.
+    LaunchedEffect(logoutUiState.isLogoutSuccess) {
+        if (logoutUiState.isLogoutSuccess) {
+
+            val pesan = logoutUiState.warningMessage
+
+            Toast.makeText(
+                navController.context,
+                pesan ?: "Logout berhasil.",
+                Toast.LENGTH_SHORT
+            ).show()
+
+            logoutViewModel.resetLogoutState()
+
+            navController.navigate(DestinasiLogin.route) {
+                popUpTo(DestinasiHomeAdmin.route) {
+                    inclusive = true
+                }
+                launchSingleTop = true
+            }
         }
     }
 
@@ -96,6 +135,15 @@ fun HalamanAdmin(
                         }
                     ) {
                         Text(stringResource(R.string.refresh))
+                    }
+
+                    TextButton(
+                        onClick = {
+                            tampilkanDialogLogout = true
+                        },
+                        enabled = !logoutUiState.isLoading
+                    ) {
+                        Text("Logout")
                     }
                 }
             )
@@ -212,6 +260,7 @@ fun HalamanAdmin(
         }
     }
 
+    // Dialog konfirmasi hapus produk.
     produkDipilih?.let { produk ->
 
         AlertDialog(
@@ -241,6 +290,56 @@ fun HalamanAdmin(
                     }
                 ) {
                     Text(stringResource(R.string.cancel))
+                }
+            }
+        )
+    }
+
+    // Dialog konfirmasi logout.
+    if (tampilkanDialogLogout) {
+
+        AlertDialog(
+            onDismissRequest = {
+                if (!logoutUiState.isLoading) {
+                    tampilkanDialogLogout = false
+                }
+            },
+            title = {
+                Text("Konfirmasi Logout")
+            },
+            text = {
+                Text(
+                    if (logoutUiState.isLoading) {
+                        "Sedang melakukan logout..."
+                    } else {
+                        "Apakah kamu yakin ingin keluar dari akun admin?"
+                    }
+                )
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        logoutViewModel.logout()
+                    },
+                    enabled = !logoutUiState.isLoading
+                ) {
+                    Text(
+                        if (logoutUiState.isLoading) {
+                            "Memproses..."
+                        } else {
+                            "Logout"
+                        }
+                    )
+                }
+            },
+            dismissButton = {
+                TextButton(
+                    onClick = {
+                        tampilkanDialogLogout = false
+                    },
+                    enabled = !logoutUiState.isLoading
+                ) {
+                    Text("Batal")
                 }
             }
         )
@@ -286,7 +385,9 @@ private fun KartuProdukAdmin(
             Spacer(modifier = Modifier.height(8.dp))
 
             Text(
-                text = "${produk.points_required} ${stringResource(R.string.product_price_points)}"
+                text = "${produk.points_required} ${
+                    stringResource(R.string.product_price_points)
+                }"
             )
 
             Text(

@@ -43,8 +43,8 @@ class HomeViewModel(
                 if (profileResponse.isSuccessful) {
                     val profileBody = profileResponse.body()
 
-                    if (profileBody != null && profileBody.success) {
-                        val user = profileBody.data
+                    if (profileBody != null) {
+                        val user = profileBody.user
 
                         // Memperbarui data pengguna di DataStore
                         tokenManager.saveUser(user)

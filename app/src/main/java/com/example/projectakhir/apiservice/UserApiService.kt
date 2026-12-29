@@ -28,6 +28,11 @@ interface UserApiService {
         @Body request: RefreshTokenRequest
     ): Response<RefreshTokenResponse>
 
+
+    @POST("logout")
+    suspend fun postLogout(): Response<Void>
+
+
     @GET("me")
     suspend fun getMe(): Response<UserProfileResponse>
 }
