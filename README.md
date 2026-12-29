@@ -90,3 +90,20 @@ Berikut adalah linimasa pengembangan proyek SleepWell yang direkonstruksi berdas
   - (2780ff2, 6eec48c): Menambahkan resource string tambahan dan memperbaiki beberapa kesalahan kecil.
 - Dokumentasi dan pembaruan progress:
   - (941f9e5, 6441f9e): Memperbarui dokumentasi Weekly Progress, termasuk pembagian tanggal dan rincian aktivitas pengembangan.
+
+
+### 📅 Pembaruan Progress (28 Desember 2026 - 29 Desember 2026)
+- **Implementasi autentikasi Refresh Token pada aplikasi Android:**
+  - (294117b): Menambahkan `AuthAuthenticator` untuk menangani respons 401 dan memperbarui Access Token secara otomatis menggunakan Refresh Token.
+  - (294117b): Menambahkan model request/response Refresh Token, endpoint Retrofit `POST /refresh`, penyimpanan Access Token dan Refresh Token melalui `TokenManager`, serta client Retrofit khusus untuk proses refresh.
+  - (294117b): Memperbarui `AuthInterceptor` agar endpoint refresh tidak ikut menerima bearer token lama.
+
+- **Implementasi fitur logout:**
+  - (15e0c09): Menambahkan endpoint Retrofit `POST /logout` dan method logout pada repository pengguna.
+  - (15e0c09): Membuat `LogoutViewModel` untuk menjalankan proses logout serta membersihkan token dan data profil lokal.
+  - (15e0c09): Mengintegrasikan konfirmasi dan proses logout pada halaman Home User dan Home Admin, termasuk navigasi kembali ke halaman Login.
+  - (15e0c09): Menyesuaikan model `UserProfileResponse` dan pemetaan data profil pada HomeViewModel serta RedemptionViewModel.
+
+- **Penyempurnaan ekspor laporan PDF:**
+  - (4f85393): Mengubah proses penyimpanan laporan PDF menggunakan Android Storage Access Framework melalui `ActivityResultContracts.CreateDocument`, sehingga pengguna dapat menentukan nama file dan lokasi penyimpanan.
+
