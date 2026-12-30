@@ -58,7 +58,7 @@ class RedemptionViewModel(
             val body = response.body()
 
             if (response.isSuccessful && body != null) {
-                val user = body.user
+                val user = body.data
 
                 tokenManager.saveUser(user)
 

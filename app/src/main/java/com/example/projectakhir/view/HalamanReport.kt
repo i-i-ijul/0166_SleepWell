@@ -676,6 +676,7 @@ private fun formatDurasi(
 // MEMBUAT FILE PDF LAPORAN
 // ======================================================
 
+@RequiresApi(Build.VERSION_CODES.FROYO)
 private fun buatPdfLaporan(
     context: Context,
     report: DataReport

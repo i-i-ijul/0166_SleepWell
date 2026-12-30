@@ -47,6 +47,7 @@ data class DataRegister(
 
 @Serializable
 data class UserProfileResponse(
+    val success: Boolean,
     val message: String,
-    val user: DataUser
+    val data: DataUser
 )
