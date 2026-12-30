@@ -1,3 +1,4 @@
+
 package com.example.projectakhir.view
 
 import android.os.Build
@@ -6,10 +7,8 @@ import androidx.annotation.RequiresApi
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
@@ -115,15 +114,52 @@ fun HalamanHome(
             verticalArrangement = Arrangement.spacedBy(20.dp)
         ) {
 
-            // HEADER BERANDA
+            // HEADER BERANDA DAN AKSI
             Column(
                 verticalArrangement = Arrangement.spacedBy(4.dp)
             ) {
-                Text(
-                    text = stringResource(R.string.home_user),
-                    style = MaterialTheme.typography.headlineMedium,
-                    fontWeight = FontWeight.Bold
-                )
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+
+                    Text(
+                        text = stringResource(R.string.home_user),
+                        modifier = Modifier.weight(1f),
+                        style = MaterialTheme.typography.headlineMedium,
+                        fontWeight = FontWeight.Bold
+                    )
+
+                    // MUAT ULANG
+                    TextButton(
+                        onClick = {
+                            viewModel.loadHome()
+                        },
+                        enabled = !uiState.isLoading &&
+                                !logoutUiState.isLoading
+                    ) {
+                        Text("Muat Ulang")
+                    }
+
+                    // LOGOUT
+                    TextButton(
+                        onClick = {
+                            showLogoutDialog = true
+                        },
+                        enabled = !logoutUiState.isLoading
+                    ) {
+                        if (logoutUiState.isLoading) {
+                            CircularProgressIndicator(
+                                modifier = Modifier.size(16.dp),
+                                strokeWidth = 2.dp
+                            )
+                        } else {
+                            Text("Logout")
+                        }
+                    }
+                }
 
                 uiState.user?.let { user ->
                     Text(
@@ -372,31 +408,6 @@ fun HalamanHome(
                     }
                 )
             }
-
-            // LOGOUT
-            OutlinedButton(
-                onClick = {
-                    showLogoutDialog = true
-                },
-                modifier = Modifier.fillMaxWidth(),
-                enabled = !logoutUiState.isLoading
-            ) {
-                if (logoutUiState.isLoading) {
-                    CircularProgressIndicator(
-                        modifier = Modifier.size(18.dp),
-                        strokeWidth = 2.dp
-                    )
-
-                    Text(
-                        text = "Memproses logout...",
-                        modifier = Modifier.padding(start = 8.dp)
-                    )
-                } else {
-                    Text("Logout")
-                }
-            }
-
-            Spacer(modifier = Modifier.height(8.dp))
         }
     }
 
